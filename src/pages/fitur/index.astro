@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+
+const kelompok = [
+  {
+    href: 'layanan/',
+    judul: 'Layanan',
+    path: 'M4 6h16M4 12h16M4 18h10',
+    isi: '31+ layanan dari katalog, layanan custom lewat URL apa pun tanpa batas, multi-akun, kelompok & pin, dan Hidup Bareng + LRU yang mengatur berapa layanan menyala bersamaan.',
+    poin: ['Katalog 31+ layanan + custom URL', 'Multi-akun untuk layanan yang sama', 'Kelompok layanan & pin', 'Hidup Bareng 1/2/3/5/∞ + LRU'],
+  },
+  {
+    href: 'produktivitas/',
+    judul: 'Produktivitas',
+    path: 'M4 5h16v14H4zM12 5v14',
+    isi: 'Split View untuk dua layanan berdampingan, Command Palette (Alt+Space) untuk melompat tanpa mouse, dan Panel Pengaturan terpadu (Ctrl+,) sebagai satu rumah bagi semua setelan.',
+    poin: ['Split View dua layanan', 'Command Palette Alt+Space', 'Panel Pengaturan terpadu Ctrl+,'],
+  },
+  {
+    href: 'fokus/',
+    judul: 'Fokus & Notifikasi',
+    path: 'M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0',
+    isi: 'Panel Notifikasi merangkum semua yang masuk, Mode Senyap membungkam gangguan dalam satu klik, Jadwal Tenang menjaga jam fokusmu, dan badge unread memberi tahu ada pesan baru.',
+    poin: ['Panel Notifikasi', 'Mode Senyap + Jadwal Tenang', 'Badge unread per layanan'],
+  },
+  {
+    href: 'keamanan-sistem/',
+    judul: 'Keamanan & Sistem',
+    path: 'M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2',
+    isi: 'Kunci PIN + Windows Hello untuk menjaga aplikasi tetap privat, Panel Unduhan untuk mengelola file, adblock bawaan, dan update mandiri tanpa perlu download manual.',
+    poin: ['Kunci PIN 4–6 digit + Windows Hello', 'Panel Unduhan', 'Adblock bawaan & update mandiri'],
+  },
+];
+
+const semua = [
+  'Katalog 31+ layanan', 'Layanan custom URL tanpa batas', 'Multi-akun',
+  'Kelompok layanan', 'Pin layanan penting', 'Hidup Bareng 1/2/3/5/∞',
+  'Eviction LRU otomatis', 'Ikon layanan bisa diedit (penggeser hue)', 'Split View',
+  'Command Palette (Alt+Space)', 'Panel Pengaturan terpadu (Ctrl+,)', 'Panel Notifikasi',
+  'Mode Senyap', 'Jadwal Tenang', 'Badge unread',
+  'Kunci PIN + Windows Hello', 'Panel Unduhan', 'Adblock bawaan',
+  'Update mandiri', 'Tanpa emoji di antarmuka aplikasi',
+];
+---
+<Base
+  title="Fitur Sodium — Layanan, Produktivitas, Fokus, Keamanan"
+  description="Semua fitur Sodium dikelompokkan dalam empat kelompok: Layanan, Produktivitas, Fokus & Notifikasi, dan Keamanan & Sistem. Gratis, tanpa fitur terkunci."
+  current="fitur"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Beranda</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Fitur</span>
+      </nav>
+      <h1>Fitur Sodium</h1>
+      <p class="lead">Semua fitur di bawah ini tersedia penuh di versi standar — gratis, tanpa akun wajib, dan tidak ada yang dikunci di balik paket berbayar.</p>
+
+      <div class="grid grid-2">
+        {kelompok.map((k) => (
+          <div class="card">
+            <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={k.path} /></svg></span>
+            <h3>{k.judul}</h3>
+            <p>{k.isi}</p>
+            <ul class="feat">
+              {k.poin.map((p) => <li>{p}</li>)}
+            </ul>
+            <p style="margin-top:14px"><a href={`${base}fitur/${k.href}`}>Lihat kelompok {k.judul}</a></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Semua fitur, sekilas</h2>
+      <div class="card">
+        <div class="badges" style="margin:0">
+          {semua.map((s) => <span class="badge">{s}</span>)}
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Tidak menemukan Panel AI di daftar ini?</strong> Memang disengaja. Fitur AI (Panel AI Gemini Native) hidup terpisah di versi <a href={`${base}beta/`}>Beta</a> dan tidak pernah masuk ke versi standar — versi standar tetap bersih dan ringan. Lihat halaman <a href={`${base}beta/`}>Beta</a> untuk penjelasannya.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cta-final">
+      <h2>Coba sendiri semua fitur ini</h2>
+      <p>Download Sodium v0.16.5 untuk Windows — Setup-nya hanya 2,24 MB.</p>
+      <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
+    </div>
+  </section>
+</Base>

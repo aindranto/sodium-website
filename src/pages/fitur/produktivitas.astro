@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+---
+<Base
+  title="Fitur Produktivitas Sodium — Split View, Command Palette, Panel Pengaturan"
+  description="Split View untuk dua layanan berdampingan, Command Palette Alt+Space, dan Panel Pengaturan terpadu Ctrl+, dengan lima seksi dalam satu rumah."
+  current="fitur"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Beranda</a>
+        <span class="sep">/</span>
+        <a href={`${base}fitur/`}>Fitur</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Produktivitas</span>
+      </nav>
+      <h1>Produktivitas</h1>
+      <p class="lead">Tiga alat untuk bergerak lebih cepat di dalam Sodium: melihat dua layanan sekaligus, melompat ke mana pun lewat keyboard, dan mengatur semuanya dari satu panel.</p>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM12 5v14" /></svg></span>
+          <h3>Split View</h3>
+          <p>Tampilkan dua layanan berdampingan dalam satu jendela — misalnya chat di kiri sambil membaca dokumen atau catatan di kanan, tanpa berpindah-pindah jendela.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h9M5 17h12" /></svg></span>
+          <h3>Command Palette</h3>
+          <p>Tekan <kbd>Alt</kbd> + <kbd>Space</kbd> untuk membuka palet perintah: ketik nama layanan atau perintah, tekan Enter, selesai. Melompat antar layanan tidak lagi butuh mouse.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.07-.4.1-.8.1-1.2Z" /></svg></span>
+          <h3>Panel Pengaturan terpadu</h3>
+          <p>Tekan <kbd>Ctrl</kbd> + <kbd>,</kbd> untuk membuka Pengaturan: lima seksi dalam satu panel — termasuk pengelolaan layanan yang kini menyatu sebagai seksi Layanan, dan seksi Keamanan tersendiri. Tidak ada lagi setelan yang tersebar di banyak tempat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Dirancang untuk keyboard</h2>
+      <div class="card">
+        <ul class="feat">
+          <li><strong><kbd>Alt</kbd> + <kbd>Space</kbd></strong> — buka Command Palette, lompat ke layanan atau perintah apa pun.</li>
+          <li><strong><kbd>Ctrl</kbd> + <kbd>,</kbd></strong> — buka Panel Pengaturan terpadu.</li>
+          <li><strong><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd></strong> — kunci aplikasi seketika (dibahas di <a href={`${base}fitur/keamanan-sistem/`}>Keamanan &amp; Sistem</a>).</li>
+        </ul>
+        <p style="margin:0">Daftar lengkapnya ada di <a href={`${base}panduan/shortcut/`}>panduan Shortcut</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Pelajari di Panduan</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Split View &amp; Command Palette</h3>
+          <p>Cara menyalakan Split View dan memakai palet perintah untuk berpindah layanan secepat mengetik.</p>
+          <p><a href={`${base}panduan/split-view-command-palette/`}>Baca panduan</a></p>
+        </div>
+        <div class="card">
+          <h3>Daftar shortcut lengkap</h3>
+          <p>Semua pintasan keyboard Sodium dalam satu halaman rujukan.</p>
+          <p><a href={`${base}panduan/shortcut/`}>Baca panduan</a></p>
+        </div>
+      </div>
+      <div class="cta-final" style="margin-top:44px">
+        <h2>Kerja lebih cepat, mulai sekarang</h2>
+        <p>Download Sodium gratis dan rasakan sendiri bedanya.</p>
+        <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

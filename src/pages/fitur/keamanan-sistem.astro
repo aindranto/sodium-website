@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+const gh = 'https://github.com/aindranto/Sodium';
+---
+<Base
+  title="Fitur Keamanan & Sistem Sodium — Kunci PIN, Panel Unduhan, Adblock, Update"
+  description="Kunci PIN 4–6 digit terenkripsi DPAPI plus Windows Hello, Panel Unduhan, adblock bawaan, dan update mandiri di Sodium."
+  current="fitur"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Beranda</a>
+        <span class="sep">/</span>
+        <a href={`${base}fitur/`}>Fitur</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Keamanan &amp; Sistem</span>
+      </nav>
+      <h1>Keamanan &amp; Sistem</h1>
+      <p class="lead">Sodium menampung banyak akun pentingmu, jadi ia dilengkapi kunci aplikasi sungguhan — plus perangkat sistem untuk unduhan, pemblokiran iklan, dan pembaruan.</p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2" /></svg></span>
+          <h3>Kunci PIN + Windows Hello</h3>
+          <p>Kunci Sodium dengan PIN 4–6 digit. PIN disimpan terenkripsi memakai DPAPI (enkripsi bawaan Windows yang terikat pada akun penggunamu), bukan teks biasa. Bila perangkatmu mendukung, buka kunci bisa memakai Windows Hello — sidik jari atau wajah. Kunci seketika kapan pun dengan <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>. Pengaturannya ada di seksi Keamanan pada Panel Pengaturan.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg></span>
+          <h3>Panel Unduhan</h3>
+          <p>File yang kamu unduh dari layanan mana pun terkumpul di Panel Unduhan Sodium: lihat kemajuannya, jeda atau batalkan, lalu buka file atau folder tujuannya langsung dari panel — tanpa berburu di jendela yang berbeda-beda.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M5.5 5.5l13 13" /></svg></span>
+          <h3>Adblock bawaan</h3>
+          <p>Sodium menyertakan pemblokir iklan bawaan agar layanan web yang kamu buka terasa lebih bersih dan ringan, tanpa memasang ekstensi tambahan.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 4v5h-5" /></svg></span>
+          <h3>Update mandiri</h3>
+          <p>Sodium memeriksa versi baru dan memasang update secara mandiri dari dalam aplikasi. Kamu tidak perlu mengingat untuk mengecek halaman download setiap ada rilis — dan semua rilis tetap terdokumentasi di <a href={`${gh}/releases`} target="_blank" rel="noopener">GitHub Releases</a>.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>Tanpa akun, tanpa server Sodium.</strong> Sodium tidak mewajibkan akun dan tidak menjalankan server sinkronisasi — data layananmu tinggal di perangkatmu sendiri. Digabung dengan kunci PIN + Windows Hello, kendali atas akun-akunmu tetap sepenuhnya di tanganmu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Pelajari di Panduan</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Kunci PIN &amp; Windows Hello</h3>
+          <p>Langkah menyalakan kunci aplikasi, membuat PIN, dan mengaktifkan Windows Hello.</p>
+          <p><a href={`${base}panduan/kunci-pin-windows-hello/`}>Baca panduan</a></p>
+        </div>
+        <div class="card">
+          <h3>Daftar shortcut lengkap</h3>
+          <p>Termasuk <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> untuk mengunci aplikasi seketika.</p>
+          <p><a href={`${base}panduan/shortcut/`}>Baca panduan</a></p>
+        </div>
+      </div>
+      <div class="cta-final" style="margin-top:44px">
+        <h2>Aman tanpa ribet</h2>
+        <p>Download Sodium dan kunci semua layananmu di balik satu PIN.</p>
+        <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

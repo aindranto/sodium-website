@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+---
+<Base
+  title="Fitur Layanan Sodium — Katalog, Multi-akun, Hidup Bareng + LRU"
+  description="31+ layanan katalog plus custom URL tanpa batas, multi-akun, kelompok & pin, dan Hidup Bareng dengan eviction LRU agar RAM tetap terkendali."
+  current="fitur"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Beranda</a>
+        <span class="sep">/</span>
+        <a href={`${base}fitur/`}>Fitur</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Layanan</span>
+      </nav>
+      <h1>Layanan</h1>
+      <p class="lead">Inti Sodium: semua web app kamu tinggal di satu sidebar. Tambahkan dari katalog, atau tempel URL apa pun — tanpa batas jumlah.</p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Katalog 31+ layanan + custom URL</h3>
+          <p>Sodium menyediakan 31+ layanan siap pakai di katalog — WhatsApp terpasang sebagai layanan awal. Layanan yang tidak ada di katalog tetap bisa ditambahkan sebagai layanan custom lewat URL-nya, tanpa batas jumlah layanan.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-akun</h3>
+          <p>Layanan yang sama bisa ditambah berkali-kali, masing-masing dengan sesi login sendiri. Cocok untuk memisahkan akun kerja dan akun pribadi dari layanan yang sama tanpa gonta-ganti login.</p>
+        </div>
+        <div class="card">
+          <h3>Kelompok &amp; pin</h3>
+          <p>Susun layanan ke dalam kelompok agar sidebar tetap rapi seiring bertambahnya layanan. Layanan terpenting bisa di-pin — pin juga berarti layanan itu bebas dari peniduran otomatis (lihat Hidup Bareng di bawah), dan ditandai titik kuning di sidebar.</p>
+        </div>
+        <div class="card">
+          <h3>Ikon bisa diedit</h3>
+          <p>Warna ikon layanan bisa diubah dengan penggeser hue (hue slider) supaya tiap layanan mudah dikenali sekilas — tanpa emoji, sesuai gaya antarmuka Sodium yang bersih.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Hidup Bareng + LRU: kunci ringannya Sodium</h2>
+      <p class="lead">Setiap layanan yang menyala memakan RAM. Sodium membiarkan kamu mengatur persis berapa layanan yang boleh hidup bersamaan: <strong>1, 2, 3, 5, atau tanpa batas</strong> (bawaan: 1).</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Cara kerja LRU</h3>
+          <p>LRU adalah singkatan dari <em>Least Recently Used</em> — "yang paling lama tidak dipakai". Saat jumlah layanan hidup mencapai batas yang kamu atur dan kamu membuka layanan baru, Sodium menidurkan layanan yang paling lama tidak dibuka: tampilannya ditutup agar RAM-nya bebas. Layanan yang di-pin tidak pernah ditidurkan. Membuka lagi layanan yang tidur cukup dengan mengkliknya.</p>
+        </div>
+        <div class="card">
+          <h3>Jujur soal batasnya</h3>
+          <p>Badge unread di Sodium dibaca dari judul halaman layanan, jadi badge akurat hanya selagi layanan itu hidup. Layanan yang sedang tidur tidak memperbarui badge-nya sampai dibuka lagi. Ini konsekuensi yang disengaja dari desain hemat RAM — kamu memilih sendiri titik tengahnya lewat batas Hidup Bareng.</p>
+        </div>
+      </div>
+      <div class="note">
+        <p>Dengan batas Hidup Bareng, pemakaian terukur Sodium adalah <strong>±860 MB</strong> untuk WhatsApp dan Google AI Studio hidup bersamaan — dibanding <strong>1.022,6 MB</strong> pada Ferdium dalam pemakaian yang sama. Detailnya ada di halaman <a href={`${base}bandingkan/`}>Bandingkan</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Pelajari di Panduan</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Tambah layanan custom &amp; multi-akun</h3>
+          <p>Langkah menambahkan layanan dari katalog, dari URL custom, dan menggandakan layanan untuk akun kedua.</p>
+          <p><a href={`${base}panduan/layanan-custom-multi-akun/`}>Baca panduan</a></p>
+        </div>
+        <div class="card">
+          <h3>Kelompok, pin, dan Hidup Bareng</h3>
+          <p>Cara menyusun kelompok, mem-pin layanan penting, dan memilih batas Hidup Bareng yang pas untuk komputermu.</p>
+          <p><a href={`${base}panduan/kelompok-pin-hidup-bareng/`}>Baca panduan</a></p>
+        </div>
+      </div>
+      <div class="cta-final" style="margin-top:44px">
+        <h2>Tambahkan layanan pertamamu</h2>
+        <p>Download Sodium dan susun sidebar-mu sendiri dalam hitungan menit.</p>
+        <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
