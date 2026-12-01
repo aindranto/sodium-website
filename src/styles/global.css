@@ -26,7 +26,9 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 body {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -36,6 +38,7 @@ body {
 }
 a { color: var(--accent-strong); text-decoration: none; }
 a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
 .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
 h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
@@ -43,6 +46,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
 p.lead { font-size: 1.15rem; color: var(--muted); max-width: 640px; }
 section { padding: 64px 0; }
 section.soft { background: var(--bg-soft); }
+@media (max-width: 860px) { section { padding: 40px 0; } }
 
 /* Header */
 header.site {
@@ -87,7 +91,7 @@ nav.main a[aria-current="page"] { color: var(--accent-strong); font-weight: 700;
 @media (max-width: 860px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
 .card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+  border-radius: var(--radius); padding: 24px;
 }
 .card h3 { margin-top: 12px; }
 .card p { color: var(--muted); margin: 0 0 8px; }
@@ -172,12 +176,12 @@ table.cmp tbody th { font-weight: 600; color: var(--muted); white-space: nowrap;
 table.cmp td.hl { background: rgba(255, 196, 0, 0.1); font-weight: 600; }
 table.cmp tr:last-child th, table.cmp tr:last-child td { border-bottom: none; }
 
-/* Docs layout (Fase 3 — Panduan) */
+/* Docs layout (Fase 3: Panduan) */
 .docs { display: grid; grid-template-columns: 250px 1fr; gap: 36px; align-items: start; }
 @media (max-width: 860px) { .docs { grid-template-columns: 1fr; gap: 24px; } }
 .docs-nav {
   border: 1px solid var(--border); border-radius: var(--radius);
-  background: var(--surface); box-shadow: var(--shadow); padding: 18px;
+  background: var(--surface); padding: 18px;
   position: sticky; top: 92px;
 }
 @media (max-width: 860px) { .docs-nav { position: static; } }
@@ -198,7 +202,7 @@ table.cmp tr:last-child th, table.cmp tr:last-child td { border-bottom: none; }
 .article li { margin-bottom: 8px; }
 .article .card p, .article .note p { color: var(--muted); }
 
-/* Release timeline (Fase 3 — Rilis) */
+/* Release timeline (Fase 3: Rilis) */
 .timeline { position: relative; margin: 10px 0 0; padding-left: 28px; }
 .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
 .tl-item { position: relative; padding-bottom: 34px; }
@@ -210,10 +214,10 @@ table.cmp tr:last-child th, table.cmp tr:last-child td { border-bottom: none; }
 .tl-item h3 { margin-bottom: 4px; }
 .tl-item p { color: var(--muted); margin: 0 0 8px; max-width: 680px; }
 
-/* FAQ accordion (Fase 3 — Bantuan) */
+/* FAQ accordion (Fase 3: Bantuan) */
 details.faq {
   border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
-  padding: 16px 20px; margin-bottom: 12px; box-shadow: var(--shadow);
+  padding: 16px 20px; margin-bottom: 12px;
 }
 details.faq summary { font-weight: 700; cursor: pointer; }
 details.faq p { color: var(--muted); margin: 10px 0 2px; }
