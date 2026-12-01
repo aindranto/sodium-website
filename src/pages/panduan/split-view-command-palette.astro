@@ -1,0 +1,31 @@
+---
+import Panduan from '../../layouts/Panduan.astro';
+import { base } from '../../lib/site';
+---
+<Panduan
+  title="Panduan Split View & Command Palette Sodium"
+  description="Cara memakai Split View untuk dua layanan berdampingan dan Command Palette (Alt+Space) untuk melompat antar layanan dan aksi tanpa mouse."
+  heading="Split View & Command Palette"
+  lead="Dua fitur untuk bekerja lebih cepat: melihat dua layanan sekaligus, dan berpindah ke mana pun dengan keyboard."
+  slug="split-view-command-palette"
+>
+  <h2>Split View: dua layanan berdampingan</h2>
+  <p>Split View menampilkan <strong>dua layanan dalam satu jendela, bersebelahan</strong> — misalnya membaca pesan di satu sisi sambil membuka catatan atau toko di sisi lain, tanpa bolak-balik klik.</p>
+  <ol>
+    <li>Buka layanan pertama yang ingin kamu tampilkan.</li>
+    <li>Aktifkan Split View, lalu pilih layanan kedua untuk sisi sebelahnya.</li>
+    <li>Kedua layanan tetap hidup dan bisa dipakai bersamaan; matikan Split View untuk kembali ke tampilan satu layanan.</li>
+  </ol>
+  <p>Ingat bahwa dua layanan yang tampil berarti dua layanan yang hidup — perhitungkan dengan batas <a href={`${base}panduan/kelompok-pin-hidup-bareng/`}>Hidup Bareng</a> yang kamu atur.</p>
+
+  <h2>Command Palette: lompat ke mana pun</h2>
+  <p>Command Palette adalah jendela perintah cepat untuk berpindah layanan dan menjalankan aksi tanpa menyentuh mouse.</p>
+  <ol>
+    <li>Tekan <kbd>Alt</kbd> + <kbd>Space</kbd> dari mana pun di Sodium.</li>
+    <li>Ketik nama layanan atau aksi yang kamu cari — hasil menyaring saat kamu mengetik.</li>
+    <li>Tekan <kbd>Enter</kbd> untuk melompat ke layanan atau menjalankan aksi yang dipilih.</li>
+  </ol>
+  <div class="note">
+    <p>Makin banyak layanan yang kamu punya, makin terasa gunanya Command Palette: sidebar boleh panjang, tapi layanan tujuanmu selalu dua-tiga ketukan lagi. Daftar shortcut global lainnya ada di <a href={`${base}panduan/shortcut/`}>Panduan Shortcut</a>.</p>
+  </div>
+</Panduan>
