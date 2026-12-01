@@ -5,6 +5,7 @@ import { base } from '../../lib/site';
 const kelompok = [
   {
     href: 'layanan/',
+    wide: true,
     judul: 'Layanan',
     path: 'M4 6h16M4 12h16M4 18h10',
     isi: '31+ layanan dari katalog, layanan custom lewat URL apa pun tanpa batas, multi-akun, kelompok & pin, dan Hidup Bareng + LRU yang mengatur berapa layanan menyala bersamaan.',
@@ -60,7 +61,7 @@ const semua = [
 
       <div class="grid grid-2">
         {kelompok.map((k) => (
-          <div class="card">
+          <div class:list={['card', { 'card-wide': k.wide }]}>
             <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={k.path} /></svg></span>
             <h3>{k.judul}</h3>
             <p>{k.isi}</p>
