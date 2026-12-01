@@ -12,9 +12,9 @@ const nav = [
   { href: `${base}fitur/`, label: 'Fitur', key: 'fitur' },
   { href: `${base}download/`, label: 'Download', key: 'download' },
   { href: `${base}panduan/`, label: 'Panduan', key: 'panduan' },
-  { href: `${base}rilis/`, label: 'Rilis', key: 'rilis' },
-  { href: `${base}bandingkan/`, label: 'Bandingkan', key: 'bandingkan' },
-  { href: `${base}tentang/`, label: 'Tentang', key: 'tentang' },
+  { href: `${base}rilis/`, label: 'Rilis', key: 'rilis', secondary: true },
+  { href: `${base}bandingkan/`, label: 'Bandingkan', key: 'bandingkan', secondary: true },
+  { href: `${base}tentang/`, label: 'Tentang', key: 'tentang', secondary: true },
 ];
 const gh = 'https://github.com/aindranto/Sodium';
 ---
@@ -48,7 +48,7 @@ const gh = 'https://github.com/aindranto/Sodium';
         </a>
         <nav class="main" aria-label="Navigasi utama">
           {nav.map((n) => (
-            <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>
+            <a href={n.href} class={n.secondary ? 'nav-secondary' : undefined} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
         <div class="header-actions">
