@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { base } from '../../lib/site';
 ---
 <Base
-  title="Fitur Layanan Sodium — Katalog, Multi-akun, Hidup Bareng + LRU"
+  title="Fitur Layanan Sodium: Katalog, Multi-akun, Hidup Bareng + LRU"
   description="31+ layanan katalog plus custom URL tanpa batas, multi-akun, kelompok & pin, dan Hidup Bareng dengan eviction LRU agar RAM tetap terkendali."
   current="fitur"
 >
@@ -17,12 +17,12 @@ import { base } from '../../lib/site';
         <span aria-current="page">Layanan</span>
       </nav>
       <h1>Layanan</h1>
-      <p class="lead">Inti Sodium: semua web app kamu tinggal di satu sidebar. Tambahkan dari katalog, atau tempel URL apa pun — tanpa batas jumlah.</p>
+      <p class="lead">Inti Sodium: semua web app kamu tinggal di satu sidebar. Tambahkan dari katalog, atau tempel URL apa pun, tanpa batas jumlah.</p>
 
       <div class="grid grid-2">
         <div class="card">
           <h3>Katalog 31+ layanan + custom URL</h3>
-          <p>Sodium menyediakan 31+ layanan siap pakai di katalog — WhatsApp terpasang sebagai layanan awal. Layanan yang tidak ada di katalog tetap bisa ditambahkan sebagai layanan custom lewat URL-nya, tanpa batas jumlah layanan.</p>
+          <p>Sodium menyediakan 31+ layanan siap pakai di katalog: WhatsApp terpasang sebagai layanan awal. Layanan yang tidak ada di katalog tetap bisa ditambahkan sebagai layanan custom lewat URL-nya, tanpa batas jumlah layanan.</p>
         </div>
         <div class="card">
           <h3>Multi-akun</h3>
@@ -30,11 +30,11 @@ import { base } from '../../lib/site';
         </div>
         <div class="card">
           <h3>Kelompok &amp; pin</h3>
-          <p>Susun layanan ke dalam kelompok agar sidebar tetap rapi seiring bertambahnya layanan. Layanan terpenting bisa di-pin — pin juga berarti layanan itu bebas dari peniduran otomatis (lihat Hidup Bareng di bawah), dan ditandai titik kuning di sidebar.</p>
+          <p>Susun layanan ke dalam kelompok agar sidebar tetap rapi seiring bertambahnya layanan. Layanan terpenting bisa di-pin: pin juga berarti layanan itu bebas dari peniduran otomatis (lihat Hidup Bareng di bawah), dan ditandai titik kuning di sidebar.</p>
         </div>
         <div class="card">
           <h3>Ikon bisa diedit</h3>
-          <p>Warna ikon layanan bisa diubah dengan penggeser hue (hue slider) supaya tiap layanan mudah dikenali sekilas — tanpa emoji, sesuai gaya antarmuka Sodium yang bersih.</p>
+          <p>Warna ikon layanan bisa diubah dengan penggeser hue (hue slider) supaya tiap layanan mudah dikenali sekilas, tanpa emoji, sesuai gaya antarmuka Sodium yang bersih.</p>
         </div>
       </div>
     </div>
@@ -47,15 +47,15 @@ import { base } from '../../lib/site';
       <div class="grid grid-2">
         <div class="card">
           <h3>Cara kerja LRU</h3>
-          <p>LRU adalah singkatan dari <em>Least Recently Used</em> — "yang paling lama tidak dipakai". Saat jumlah layanan hidup mencapai batas yang kamu atur dan kamu membuka layanan baru, Sodium menidurkan layanan yang paling lama tidak dibuka: tampilannya ditutup agar RAM-nya bebas. Layanan yang di-pin tidak pernah ditidurkan. Membuka lagi layanan yang tidur cukup dengan mengkliknya.</p>
+          <p>LRU adalah singkatan dari <em>Least Recently Used</em>, "yang paling lama tidak dipakai". Saat jumlah layanan hidup mencapai batas yang kamu atur dan kamu membuka layanan baru, Sodium menidurkan layanan yang paling lama tidak dibuka: tampilannya ditutup agar RAM-nya bebas. Layanan yang di-pin tidak pernah ditidurkan. Membuka lagi layanan yang tidur cukup dengan mengkliknya.</p>
         </div>
         <div class="card">
           <h3>Jujur soal batasnya</h3>
-          <p>Badge unread di Sodium dibaca dari judul halaman layanan, jadi badge akurat hanya selagi layanan itu hidup. Layanan yang sedang tidur tidak memperbarui badge-nya sampai dibuka lagi. Ini konsekuensi yang disengaja dari desain hemat RAM — kamu memilih sendiri titik tengahnya lewat batas Hidup Bareng.</p>
+          <p>Badge unread di Sodium dibaca dari judul halaman layanan, jadi badge akurat hanya selagi layanan itu hidup. Layanan yang sedang tidur tidak memperbarui badge-nya sampai dibuka lagi. Ini konsekuensi yang disengaja dari desain hemat RAM. Kamu memilih sendiri titik tengahnya lewat batas Hidup Bareng.</p>
         </div>
       </div>
       <div class="note">
-        <p>Dengan batas Hidup Bareng, pemakaian terukur Sodium adalah <strong>±860 MB</strong> untuk WhatsApp dan Google AI Studio hidup bersamaan — dibanding <strong>1.022,6 MB</strong> pada Ferdium dalam pemakaian yang sama. Detailnya ada di halaman <a href={`${base}bandingkan/`}>Bandingkan</a>.</p>
+        <p>Dengan batas Hidup Bareng, pemakaian terukur Sodium adalah <strong>±860 MB</strong> untuk WhatsApp dan Google AI Studio hidup bersamaan, dibanding <strong>1.022,6 MB</strong> pada Ferdium dalam pemakaian yang sama. Detailnya ada di halaman <a href={`${base}bandingkan/`}>Bandingkan</a>.</p>
       </div>
     </div>
   </section>
