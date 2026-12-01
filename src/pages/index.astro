@@ -6,7 +6,7 @@ const latest = 'https://github.com/aindranto/Sodium/releases/latest';
 
 const fitur = [
   { judul: 'Layanan tanpa batas', isi: '31+ layanan dari katalog, plus layanan custom lewat URL apa pun tanpa batas. Layanan yang sama bisa ditambah berkali-kali untuk multi-akun.', path: 'M4 6h16M4 12h16M4 18h10' },
-  { judul: 'Hidup Bareng + LRU', isi: 'Atur berapa layanan hidup bersamaan: 1, 2, 3, 5, atau tanpa batas. Layanan yang paling lama tidak dipakai ditidurkan otomatis; yang di-pin selalu bebas.', path: 'M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1' },
+  { judul: 'Hidup Bareng + LRU', isi: 'Atur berapa layanan hidup bersamaan: 1, 2, 3, 5, atau tanpa batas. Layanan yang paling lama tidak dipakai ditidurkan otomatis; yang di-pin selalu bebas.', path: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z' },
   { judul: 'Split View', isi: 'Lihat dua layanan berdampingan dalam satu jendela, misalnya chat di kiri dan catatan di kanan.', path: 'M4 5h16v14H4zM12 5v14' },
   { judul: 'Command Palette', isi: 'Tekan Alt+Space untuk melompat ke layanan atau perintah apa pun tanpa menyentuh mouse.', path: 'M5 7h14M5 12h9M5 17h12' },
   { judul: 'Mode Senyap', isi: 'Senyapkan semua notifikasi dalam satu klik, atau jadwalkan Jadwal Tenang di jam fokus dan jam istirahat. Panel Notifikasi tetap merangkum yang masuk.', path: 'M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0' },
@@ -14,16 +14,16 @@ const fitur = [
 ];
 ---
 <Base
-  title="Sodium — Semua web app kamu, dalam satu aplikasi super ringan"
+  title="Sodium: Semua web app kamu, dalam satu aplikasi super ringan"
   description="Sodium adalah aplikasi desktop Windows yang menyatukan semua web app kamu dalam satu tempat. Ringan, gratis, dan open source (MIT)."
   current="beranda"
 >
   <section>
     <div class="wrap">
       <h1>Semua web app kamu, dalam satu aplikasi super ringan.</h1>
-      <p class="lead">Sodium menyatukan WhatsApp, email, dan web app lain yang kamu pakai setiap hari ke dalam satu jendela desktop Windows — tanpa tumpukan tab browser, dan tanpa berat seperti aplikasi sejenis berbasis Electron.</p>
+      <p class="lead">Sodium menyatukan WhatsApp, email, dan web app lain yang kamu pakai setiap hari ke dalam satu jendela desktop Windows, tanpa tumpukan tab browser dan tanpa berat seperti aplikasi sejenis berbasis Electron.</p>
       <div class="badges">
-        <span class="badge">Open Source — Lisensi MIT</span>
+        <span class="badge">Open Source · Lisensi MIT</span>
         <span class="badge">Windows 10 / 11</span>
         <span class="badge">Versi terbaru v0.16.5</span>
         <span class="badge">Gratis, tanpa akun wajib</span>
@@ -57,7 +57,7 @@ const fitur = [
           </div>
         </div>
       </div>
-      <p class="mockup-note">Ilustrasi tampilan aplikasi — screenshot asli menyusul.</p>
+      <p class="mockup-note">Ilustrasi tampilan aplikasi: screenshot asli menyusul.</p>
     </div>
   </section>
 
@@ -74,7 +74,7 @@ const fitur = [
           <div class="bar-label"><span>Sodium</span><span>±860 MB</span></div>
           <div class="bar bar-sodium"><div></div></div>
         </div>
-        <p style="color:var(--muted);margin:0">Sodium dibangun dengan Tauri 2 dan WebView2 bawaan Windows, bukan Electron — jadi tidak ada browser utuh yang ikut dibundel di setiap aplikasi.</p>
+        <p style="color:var(--muted);margin:0">Sodium dibangun dengan Tauri 2 dan WebView2 bawaan Windows, bukan Electron, jadi tidak ada browser utuh yang ikut dibundel di setiap aplikasi.</p>
       </div>
     </div>
   </section>
@@ -84,7 +84,7 @@ const fitur = [
       <h2>Kenapa Sodium</h2>
       <div class="grid grid-3">
         <div class="card">
-          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></span>
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
           <h3>Ringan sejak awal</h3>
           <p>Tauri 2 + Rust + WebView2. RAM ±860 MB untuk dua layanan hidup, dibanding 1.022,6 MB pada Ferdium dalam pemakaian yang sama.</p>
         </div>
@@ -96,7 +96,7 @@ const fitur = [
         <div class="card">
           <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 4l-3 16"/></svg></span>
           <h3>Gratis &amp; open source</h3>
-          <p>Berlisensi MIT, dibangun clean-room dari nol. Semua fitur tersedia untuk semua orang — tidak ada fitur yang dikunci di balik paket berbayar.</p>
+          <p>Berlisensi MIT, dibangun clean-room dari nol. Semua fitur tersedia untuk semua orang, tidak ada fitur yang dikunci di balik paket berbayar.</p>
         </div>
       </div>
     </div>
@@ -114,7 +114,7 @@ const fitur = [
           </div>
         ))}
       </div>
-      <p style="margin-top:22px"><a href={`${base}fitur/`}>Lihat semua fitur</a> — termasuk Panel Pengaturan terpadu (Ctrl+,), Panel Unduhan, adblock, dan update mandiri.</p>
+      <p style="margin-top:22px"><a href={`${base}fitur/`}>Lihat semua fitur</a>: termasuk Panel Pengaturan terpadu (Ctrl+,), Panel Unduhan, adblock, dan update mandiri.</p>
     </div>
   </section>
 
@@ -135,7 +135,7 @@ const fitur = [
   <section class="soft">
     <div class="wrap cta-final">
       <h2>Siap merapikan web app kamu?</h2>
-      <p>Download Sodium sekarang — gratis, tanpa akun, dan bisa dicoba dalam hitungan menit.</p>
+      <p>Download Sodium sekarang: gratis, tanpa akun, installer Setup-nya hanya 2,24 MB.</p>
       <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
     </div>
   </section>
