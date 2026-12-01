@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { base } from '../lib/site';
+
+const ghIssues = 'https://github.com/aindranto/Sodium/issues';
+
+const faq = [
+  {
+    q: 'Apakah Sodium gratis?',
+    a: 'Ya, sepenuhnya gratis dan open-source berlisensi MIT. Tidak ada paket berbayar, tidak ada fitur yang dikunci, dan tidak ada iklan dari Sodium.',
+  },
+  {
+    q: 'Sodium bisa dipakai di platform apa saja?',
+    a: 'Saat ini Sodium hanya untuk Windows 10 dan Windows 11. Belum ada versi macOS atau Linux, dan halaman Bandingkan kami menyebutkannya secara terbuka sebagai keterbatasan.',
+  },
+  {
+    q: 'Apakah saya perlu membuat akun Sodium?',
+    a: 'Tidak. Sodium langsung bisa dipakai setelah install, tanpa akun dan tanpa login ke kami. Yang kamu login-i hanya situs layananmu sendiri (misalnya WhatsApp) di dalam aplikasinya.',
+  },
+  {
+    q: 'Dari mana saya download Sodium yang aman?',
+    a: 'Hanya dari halaman Download di website ini dan GitHub Releases resmi aindranto/Sodium. Jangan download dari situs lain — file dari sumber tidak resmi bisa saja sudah diubah.',
+  },
+  {
+    q: 'Apa beda file Setup, MSI, dan Portable?',
+    a: 'Setup (2,24 MB) adalah pemasang biasa yang disarankan untuk kebanyakan orang. MSI (3,35 MB) adalah paket pemasang Windows Installer, cocok untuk pemasangan terkelola/admin. Portable (3,06 MB) bisa dijalankan tanpa install, tetapi data dan setelannya tetap tersimpan di folder %APPDATA% di komputer itu — jadi bukan portable penuh yang datanya ikut terbawa.',
+  },
+  {
+    q: 'Apakah data saya dikirim ke server Sodium?',
+    a: 'Tidak, karena tidak ada server Sodium. Data, setelan, dan sesi loginmu tersimpan lokal di perangkatmu. Layanan yang kamu buka di dalam Sodium tetap situs aslinya — komunikasinya berjalan langsung antara perangkatmu dan situs tersebut, sama seperti di browser.',
+  },
+];
+---
+<Base
+  title="Bantuan Sodium — FAQ & Pemecahan Masalah"
+  description="Pertanyaan yang sering diajukan tentang Sodium dan pemecahan masalah umum: SmartScreen, notifikasi tidak muncul, badge tidak akurat, dan lupa PIN."
+  current=""
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Beranda</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Bantuan</span>
+      </nav>
+      <h1>Bantuan</h1>
+      <p class="lead">Pertanyaan yang sering diajukan dan cara mengatasi kendala yang paling umum. Tidak menemukan jawabanmu? Laporkan lewat GitHub Issues — tombolnya ada di bawah.</p>
+
+      <h2 style="margin-top:36px">Pertanyaan umum</h2>
+      {faq.map((f) => (
+        <details class="faq">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+
+      <h2 style="margin-top:44px">Pemecahan masalah</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Windows SmartScreen menghalangi install</h3>
+          <p>Sodium adalah aplikasi open-source tanpa sertifikat berbayar, jadi Windows bisa menampilkan peringatan SmartScreen saat pertama memasang. Pastikan file berasal dari GitHub Releases resmi, klik <strong>More info</strong>, lalu <strong>Run anyway</strong>. Langkah lengkapnya ada di <a href={`${base}panduan/memulai/`}>Panduan Memulai</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Notifikasi tidak muncul</h3>
+          <p>Cek berurutan: (1) izin notifikasi situs layanan sudah diberikan di dalam Sodium, (2) layanan yang bersangkutan sedang hidup — layanan yang tidur karena batas Hidup Bareng tidak mengirim notifikasi, pin layanan itu bila wajib selalu aktif, (3) notifikasi Windows untuk Sodium tidak dimatikan dan Mode Senyap / Jadwal Tenang sedang tidak aktif. Penjelasan lengkap di <a href={`${base}panduan/mode-senyap-notifikasi/`}>Panduan Mode Senyap &amp; Notifikasi</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Badge unread terasa tidak akurat</h3>
+          <p>Badge dibaca dari judul halaman layanan, jadi badge hanya mutakhir selagi layanan itu hidup. Bila layananmu banyak dan batas Hidup Bareng kecil, layanan yang tidur akan menampilkan badge lama sampai dibuka lagi. Solusinya: naikkan batas Hidup Bareng, atau pin layanan yang badge-nya paling penting. Lihat <a href={`${base}panduan/kelompok-pin-hidup-bareng/`}>Panduan Kelompok, Pin &amp; Hidup Bareng</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Lupa PIN kunci aplikasi</h3>
+          <p>Kami jelaskan apa adanya: Sodium tidak punya server dan tidak ada akun, jadi <strong>tidak ada reset PIN jarak jauh</strong> dan kami tidak bisa membukakan kuncimu. Jalan keluarnya adalah reset data aplikasi secara lokal, dengan konsekuensi setelan dan konfigurasi layananmu hilang dan perlu diatur ulang. Agar langkah reset lokalnya tepat dan aman, hubungi kami lewat GitHub Issues untuk dipandu — jangan asal menghapus folder tanpa panduan.</p>
+        </div>
+      </div>
+
+      <div class="cta-final" style="margin-top:44px">
+        <h2>Masih butuh bantuan?</h2>
+        <p>Laporkan bug atau ajukan pertanyaan lewat GitHub Issues. Cantumkan versi Sodium, versi Windows, dan langkah yang memunculkan masalahnya.</p>
+        <p><a class="btn btn-accent" href={ghIssues} target="_blank" rel="noopener">Lapor Bug di GitHub Issues</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

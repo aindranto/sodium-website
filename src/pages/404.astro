@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { base } from '../lib/site';
+---
+<Base title="Halaman tidak ditemukan — Sodium" description="Halaman yang kamu cari tidak ada di website Sodium.">
+  <section>
+    <div class="wrap cta-final">
+      <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true" style="margin-bottom:16px"><rect width="64" height="64" rx="14" fill="#FFC400"/><text x="32" y="43" font-family="Inter,system-ui,sans-serif" font-size="28" font-weight="800" fill="#1A1A1A" text-anchor="middle">Na</text></svg>
+      <h1>Halaman tidak ditemukan</h1>
+      <p>Alamat yang kamu buka belum ada atau sudah pindah. Sebagian halaman website Sodium masih dalam pembangunan bertahap.</p>
+      <p>
+        <a class="btn btn-accent" href={base}>Kembali ke Beranda</a>
+        <a class="btn btn-ghost" href={`${base}download/`}>Ke halaman Download</a>
+      </p>
+    </div>
+  </section>
+</Base>
