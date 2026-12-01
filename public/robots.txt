@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aindranto.github.io/sodium-website/sitemap.xml
