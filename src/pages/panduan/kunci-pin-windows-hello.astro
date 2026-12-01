@@ -1,0 +1,32 @@
+---
+import Panduan from '../../layouts/Panduan.astro';
+import { base } from '../../lib/site';
+---
+<Panduan
+  title="Panduan Kunci PIN & Windows Hello Sodium"
+  description="Cara mengatur PIN 4–6 digit di seksi Keamanan, mengunci Sodium dengan Alt+Shift+L, dan membuka kunci dengan PIN atau Windows Hello yang diamankan DPAPI."
+  heading="Kunci PIN & Windows Hello"
+  lead="Kunci aplikasi agar orang lain yang memegang komputermu tidak bisa membuka layanan-layananmu yang sudah login."
+  slug="kunci-pin-windows-hello"
+>
+  <h2>Mengatur PIN</h2>
+  <ol>
+    <li>Buka Panel Pengaturan (<kbd>Ctrl</kbd> + <kbd>,</kbd>) dan masuk ke <strong>seksi Keamanan</strong>.</li>
+    <li>Buat <strong>PIN 4–6 digit</strong>. Ingat baik-baik PIN ini — tidak ada reset jarak jauh (lihat catatan di bawah).</li>
+    <li>Bila komputermu mendukung Windows Hello, kamu juga bisa mengaktifkan buka kunci dengan Windows Hello (sidik jari, wajah, atau PIN Windows) dari seksi yang sama.</li>
+  </ol>
+
+  <h2>Mengunci dan membuka</h2>
+  <ul>
+    <li>Tekan <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> untuk <strong>mengunci Sodium seketika</strong> — berguna saat meninggalkan meja.</li>
+    <li>Untuk membuka, masukkan PIN yang sudah kamu atur, atau gunakan Windows Hello bila sudah diaktifkan.</li>
+    <li>Selama terkunci, tampilan layanan tertutup di balik layar kunci.</li>
+  </ul>
+
+  <h2>Bagaimana PIN-mu disimpan</h2>
+  <p>PIN tidak disimpan sebagai teks biasa. Sodium mengamankannya dengan <strong>DPAPI</strong> — fasilitas enkripsi bawaan Windows yang mengikat data terenkripsi ke akun Windows-mu di komputer itu. PIN-mu tidak pernah dikirim ke mana pun; tidak ada server Sodium yang menerimanya.</p>
+
+  <div class="note">
+    <p><strong>Lupa PIN?</strong> Karena tidak ada server dan tidak ada akun Sodium, tidak ada tombol "lupa PIN" dan tidak ada reset jarak jauh. Jalan keluarnya adalah reset data aplikasi secara lokal, dengan konsekuensi setelanmu hilang. Panduan langkahnya ada di bagian Troubleshooting halaman <a href={`${base}bantuan/`}>Bantuan</a>.</p>
+  </div>
+</Panduan>

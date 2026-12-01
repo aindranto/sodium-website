@@ -1,0 +1,32 @@
+---
+import Panduan from '../../layouts/Panduan.astro';
+import { base } from '../../lib/site';
+---
+<Panduan
+  title="Panduan Mode Senyap & Notifikasi Sodium"
+  description="Cara memakai Panel Notifikasi, Mode Senyap, dan Jadwal Tenang, serta bagaimana Sodium meneruskan notifikasi web tiap layanan sebagai toast Windows."
+  heading="Mode Senyap & Notifikasi"
+  lead="Semua pemberitahuan layananmu terkumpul di satu panel — dan bisa kamu bungkam total saat butuh fokus."
+  slug="mode-senyap-notifikasi"
+>
+  <h2>Bagaimana notifikasi bekerja di Sodium</h2>
+  <p>Setiap layanan di Sodium adalah situs web aslinya yang tampil di dalam aplikasi. Notifikasi web dari layanan tersebut <strong>diteruskan Sodium sebagai toast (pemberitahuan melayang) Windows</strong> — ini perilaku bawaan WebView2 yang memang Sodium teruskan, bukan sistem notifikasi terpisah buatan Sodium.</p>
+  <ul>
+    <li>Agar toast muncul, layanan perlu mendapat <strong>izin notifikasi</strong> — setujui permintaan izin dari situs layanan saat pertama kali muncul, sama seperti di browser.</li>
+    <li>Toast hanya datang dari layanan yang <strong>sedang hidup</strong>. Layanan yang tidur karena batas Hidup Bareng tidak mengirim notifikasi sampai dibangunkan.</li>
+    <li>Pengaturan notifikasi Windows (termasuk mode Fokus / Do Not Disturb Windows) tetap berlaku di atasnya.</li>
+  </ul>
+
+  <h2>Panel Notifikasi</h2>
+  <p>Panel Notifikasi merangkum pemberitahuan yang masuk dari layanan-layananmu dalam satu tempat, supaya kamu bisa mengecek semuanya tanpa membuka satu per satu layanannya. Buka panelnya dari ikon notifikasi di antarmuka Sodium.</p>
+
+  <h2>Mode Senyap</h2>
+  <p><strong>Mode Senyap</strong> membungkam notifikasi dari semua layanan sekaligus dalam satu klik — untuk rapat, presentasi, atau sesi fokus. Selama Mode Senyap aktif, pemberitahuan tidak akan mengganggumu; matikan lagi modenya untuk kembali menerima notifikasi seperti biasa.</p>
+
+  <h2>Jadwal Tenang</h2>
+  <p><strong>Jadwal Tenang</strong> adalah Mode Senyap yang berjalan otomatis mengikuti jam yang kamu tentukan — misalnya senyap setiap malam atau selama jam fokus harianmu. Atur jam mulai dan jam selesainya di Panel Pengaturan (<kbd>Ctrl</kbd> + <kbd>,</kbd>), dan Sodium akan membungkam serta membuka bungkaman sendiri sesuai jadwal itu.</p>
+
+  <div class="note">
+    <p><strong>Notifikasi tidak muncul?</strong> Cek tiga hal: izin notifikasi situs layanan sudah diberikan, layanannya sedang hidup (atau di-pin), dan notifikasi Windows untuk Sodium tidak dimatikan. Langkah lengkapnya ada di halaman <a href={`${base}bantuan/`}>Bantuan</a>.</p>
+  </div>
+</Panduan>

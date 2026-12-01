@@ -1,0 +1,63 @@
+---
+import Panduan from '../../layouts/Panduan.astro';
+import { base } from '../../lib/site';
+
+const guides = [
+  {
+    slug: 'memulai',
+    judul: 'Memulai',
+    isi: 'Download, install (termasuk melewati peringatan SmartScreen), membuka Sodium pertama kali, dan menambahkan layanan pertamamu.',
+  },
+  {
+    slug: 'layanan-custom-multi-akun',
+    judul: 'Layanan Custom & Multi-akun',
+    isi: 'Menambah layanan dari katalog 31+, membuat layanan custom dari URL apa pun, menggandakan layanan untuk akun kedua, dan mengedit ikon layanan.',
+  },
+  {
+    slug: 'kelompok-pin-hidup-bareng',
+    judul: 'Kelompok, Pin & Hidup Bareng',
+    isi: 'Menyusun layanan ke dalam kelompok, mem-pin layanan penting, dan mengatur berapa layanan yang boleh hidup bersamaan agar RAM tetap hemat.',
+  },
+  {
+    slug: 'split-view-command-palette',
+    judul: 'Split View & Command Palette',
+    isi: 'Menampilkan dua layanan berdampingan dan melompat antar layanan atau aksi dengan cepat lewat Command Palette (Alt+Space).',
+  },
+  {
+    slug: 'mode-senyap-notifikasi',
+    judul: 'Mode Senyap & Notifikasi',
+    isi: 'Mengelola Panel Notifikasi, mengaktifkan Mode Senyap, mengatur Jadwal Tenang, dan memahami bagaimana notifikasi diteruskan ke Windows.',
+  },
+  {
+    slug: 'kunci-pin-windows-hello',
+    judul: 'Kunci PIN & Windows Hello',
+    isi: 'Mengatur PIN 4–6 digit, mengunci aplikasi dengan Alt+Shift+L, dan membuka kunci dengan PIN atau Windows Hello.',
+  },
+  {
+    slug: 'shortcut',
+    judul: 'Shortcut',
+    isi: 'Daftar shortcut global Sodium yang terdokumentasi: Command Palette, Panel Pengaturan, dan Kunci Aplikasi.',
+  },
+];
+---
+<Panduan
+  title="Panduan Sodium — Cara Memakai Sodium dari Awal"
+  description="Kumpulan panduan langkah-demi-langkah memakai Sodium: memulai, layanan custom dan multi-akun, kelompok dan Hidup Bareng, split view, notifikasi, kunci PIN, dan shortcut."
+  heading="Panduan"
+  lead="Tujuh panduan singkat dan praktis — mulai dari install sampai mengunci aplikasi. Ikuti berurutan bila kamu baru pertama kali memakai Sodium, atau lompat langsung ke topik yang kamu butuhkan."
+  slug=""
+>
+  <div class="grid grid-2">
+    {guides.map((g, i) => (
+      <div class="card">
+        <h3>{i + 1}. {g.judul}</h3>
+        <p>{g.isi}</p>
+        <p><a href={`${base}panduan/${g.slug}/`}>Baca panduan</a></p>
+      </div>
+    ))}
+  </div>
+
+  <div class="note">
+    <p><strong>Masih mentok?</strong> Cek halaman <a href={`${base}bantuan/`}>Bantuan</a> untuk FAQ dan pemecahan masalah, atau laporkan kendalamu lewat <a href="https://github.com/aindranto/Sodium/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+  </div>
+</Panduan>

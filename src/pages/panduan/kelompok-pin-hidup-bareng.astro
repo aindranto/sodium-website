@@ -1,0 +1,41 @@
+---
+import Panduan from '../../layouts/Panduan.astro';
+---
+<Panduan
+  title="Panduan Kelompok, Pin & Hidup Bareng Sodium"
+  description="Cara membuat kelompok layanan, mem-pin layanan penting agar bebas dari peniduran otomatis, dan mengatur batas Hidup Bareng dengan cara kerja LRU."
+  heading="Kelompok, Pin & Hidup Bareng"
+  lead="Tiga alat untuk menjaga sidebar tetap rapi dan RAM tetap hemat, walau layananmu sudah belasan."
+  slug="kelompok-pin-hidup-bareng"
+>
+  <h2>Membuat kelompok</h2>
+  <p>Kelompok membagi sidebar menjadi beberapa bagian — misalnya "Kerja", "Pribadi", dan "Toko" — supaya layanan mudah ditemukan dan tidak bercampur.</p>
+  <ol>
+    <li>Buat kelompok baru dari pengelolaan layanan di Panel Pengaturan (<kbd>Ctrl</kbd> + <kbd>,</kbd>) → seksi Layanan.</li>
+    <li>Beri nama kelompok, lalu masukkan layanan-layanan yang sejenis ke dalamnya.</li>
+    <li>Kelompok tampil sebagai pemisah di sidebar; susun ulang urutannya kapan pun dari tempat yang sama.</li>
+  </ol>
+
+  <h2>Mem-pin layanan penting</h2>
+  <p>Layanan yang di-pin ditandai <strong>titik kuning</strong> di sidebar. Pin punya dua fungsi:</p>
+  <ul>
+    <li>Menandai layanan terpentingmu agar mudah dikenali.</li>
+    <li><strong>Bebas dari peniduran otomatis</strong> — layanan ter-pin tidak akan pernah ditidurkan oleh batas Hidup Bareng (lihat di bawah), jadi selalu siap dan badge-nya selalu mutakhir.</li>
+  </ul>
+  <p>Pin dan lepas pin bisa dilakukan dari pengaturan layanan yang bersangkutan.</p>
+
+  <h2>Mengatur Hidup Bareng</h2>
+  <p><strong>Hidup Bareng</strong> adalah batas jumlah layanan yang boleh menyala (halamannya dimuat) pada saat yang sama. Pilihannya <strong>1, 2, 3, 5, atau tanpa batas (∞)</strong>, dengan bawaan <strong>1</strong> — yang paling hemat RAM.</p>
+  <ol>
+    <li>Buka Panel Pengaturan (<kbd>Ctrl</kbd> + <kbd>,</kbd>).</li>
+    <li>Temukan pengaturan Hidup Bareng, lalu pilih angka yang sesuai dengan komputermu.</li>
+    <li>Makin kecil angkanya makin hemat RAM; makin besar, makin banyak layanan yang siap seketika saat diklik.</li>
+  </ol>
+
+  <h2>Cara kerja LRU</h2>
+  <p>Saat batas tercapai dan kamu membuka layanan baru, Sodium menidurkan layanan yang <strong>paling lama tidak dipakai</strong> — itulah LRU (<em>Least Recently Used</em>). Tampilan layanan yang tidur ditutup agar RAM-nya bebas; klik saja layanannya untuk membangunkannya lagi. Layanan yang di-pin dikecualikan dari proses ini.</p>
+
+  <div class="note">
+    <p><strong>Catatan badge:</strong> badge unread dibaca dari judul halaman layanan, jadi badge akurat hanya selagi layanan itu hidup. Layanan yang sedang tidur tidak memperbarui badge sampai dibuka lagi. Bila ada layanan yang badge-nya wajib selalu mutakhir, pin layanan itu.</p>
+  </div>
+</Panduan>
