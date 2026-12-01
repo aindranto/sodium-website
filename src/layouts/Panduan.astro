@@ -1,0 +1,61 @@
+---
+import Base from './Base.astro';
+import { base } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lead: string;
+  slug: string; // '' untuk halaman indeks panduan
+}
+const { title, description, heading, lead, slug } = Astro.props;
+
+const daftar = [
+  { slug: 'memulai', label: 'Memulai' },
+  { slug: 'layanan-custom-multi-akun', label: 'Layanan Custom & Multi-akun' },
+  { slug: 'kelompok-pin-hidup-bareng', label: 'Kelompok, Pin & Hidup Bareng' },
+  { slug: 'split-view-command-palette', label: 'Split View & Command Palette' },
+  { slug: 'mode-senyap-notifikasi', label: 'Mode Senyap & Notifikasi' },
+  { slug: 'kunci-pin-windows-hello', label: 'Kunci PIN & Windows Hello' },
+  { slug: 'shortcut', label: 'Shortcut' },
+];
+---
+<Base title={title} description={description} current="panduan">
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Beranda</a>
+        <span class="sep">/</span>
+        {slug === ''
+          ? <span aria-current="page">Panduan</span>
+          : <>
+              <a href={`${base}panduan/`}>Panduan</a>
+              <span class="sep">/</span>
+              <span aria-current="page">{heading}</span>
+            </>}
+      </nav>
+      <h1>{heading}</h1>
+      <p class="lead" style="margin-bottom:34px">{lead}</p>
+
+      <div class="docs">
+        <aside class="docs-nav" aria-label="Daftar panduan">
+          <h4>Semua Panduan</h4>
+          <ul>
+            <li>
+              <a href={`${base}panduan/`} aria-current={slug === '' ? 'page' : undefined}>Indeks Panduan</a>
+            </li>
+            {daftar.map((d) => (
+              <li>
+                <a href={`${base}panduan/${d.slug}/`} aria-current={slug === d.slug ? 'page' : undefined}>{d.label}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <article class="article">
+          <slot />
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>

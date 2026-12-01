@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+import { base } from '../lib/site';
+const nav = [
+  { href: `${base}fitur/`, label: 'Fitur', key: 'fitur' },
+  { href: `${base}download/`, label: 'Download', key: 'download' },
+  { href: `${base}panduan/`, label: 'Panduan', key: 'panduan' },
+  { href: `${base}rilis/`, label: 'Rilis', key: 'rilis' },
+  { href: `${base}bandingkan/`, label: 'Bandingkan', key: 'bandingkan' },
+  { href: `${base}tentang/`, label: 'Tentang', key: 'tentang' },
+];
+const gh = 'https://github.com/aindranto/Sodium';
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('sodium-theme');
+          if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap header-in">
+        <a class="brand" href={base} aria-label="Sodium — Beranda">
+          <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FFC400"/><text x="32" y="43" font-family="Inter,system-ui,sans-serif" font-size="28" font-weight="800" fill="#1A1A1A" text-anchor="middle">Na</text></svg>
+          Sodium
+        </a>
+        <nav class="main" aria-label="Navigasi utama">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+        <div class="header-actions">
+          <a class="icon-btn" href={gh} target="_blank" rel="noopener" aria-label="Sodium di GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.37.79 1.1.79 2.22v3.29c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          </a>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Ganti mode terang / gelap">
+            <svg id="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg id="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          </button>
+          <a class="btn btn-accent btn-sm" href={`${base}download/`}>Download</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <h4>Produk</h4>
+            <ul>
+              <li><a href={`${base}fitur/`}>Fitur</a></li>
+              <li><a href={`${base}download/`}>Download</a></li>
+              <li><a href={`${base}rilis/`}>Rilis</a></li>
+              <li><a href={`${base}beta/`}>Beta</a></li>
+              <li><a href={`${base}bandingkan/`}>Bandingkan</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Panduan</h4>
+            <ul>
+              <li><a href={`${base}panduan/memulai/`}>Memulai</a></li>
+              <li><a href={`${base}panduan/shortcut/`}>Shortcut</a></li>
+              <li><a href={`${base}bantuan/`}>FAQ / Bantuan</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Proyek</h4>
+            <ul>
+              <li><a href={gh} target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href={`${gh}/issues`} target="_blank" rel="noopener">Issues</a></li>
+              <li><a href={`${base}tentang/`}>Tentang</a></li>
+              <li><a href={`${gh}/blob/main/LICENSE`} target="_blank" rel="noopener">Lisensi MIT</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <ul>
+              <li><a href={`${base}privasi/`}>Privasi</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Agung Indra Oktoverianto — Sodium berlisensi MIT. Hanya download dari halaman Rilis resmi atau GitHub aindranto/Sodium.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        var sun = document.getElementById('icon-sun');
+        var moon = document.getElementById('icon-moon');
+        function sync() {
+          var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+          if (sun) sun.style.display = dark ? 'none' : '';
+          if (moon) moon.style.display = dark ? '' : 'none';
+        }
+        sync();
+        if (btn) btn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('sodium-theme', next); } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+  </body>
+</html>
