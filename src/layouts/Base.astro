@@ -7,7 +7,8 @@ interface Props {
   current?: string;
 }
 const { title, description, current } = Astro.props;
-import { base } from '../lib/site';
+import { base, url } from '../lib/site';
+const canonical = new URL(url(Astro.url.pathname.replace(base, '')), Astro.site).href;
 const nav = [
   { href: `${base}fitur/`, label: 'Fitur', key: 'fitur' },
   { href: `${base}download/`, label: 'Download', key: 'download' },
@@ -28,6 +29,7 @@ const gh = 'https://github.com/aindranto/Sodium';
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <script is:inline>
       (function () {
