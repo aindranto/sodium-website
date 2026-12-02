@@ -38,6 +38,8 @@ body {
 }
 a { color: var(--accent-strong); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Tautan di dalam paragraf selalu bergaris bawah: dibedakan selain oleh warna (axe link-in-text-block). Tombol dikecualikan. */
+main p a:not(.btn) { text-decoration: underline; }
 :focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
 .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
