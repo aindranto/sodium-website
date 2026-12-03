@@ -1,19 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+
 import { base } from '../lib/site';
+
 ---
+
 <Base
   title="Bandingkan Sodium vs Ferdium vs Rambox vs Franz"
   description="Perbandingan faktual Sodium dengan Ferdium, Rambox, dan Franz: teknologi, pemakaian RAM terukur, ukuran installer, lisensi, harga, dan platform."
   current="bandingkan"
 >
+
   <section>
     <div class="wrap">
+
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href={base}>Beranda</a>
         <span class="sep">/</span>
         <span aria-current="page">Bandingkan</span>
       </nav>
+
       <h1>Sodium dibandingkan</h1>
       <p class="lead">Sodium berada di kategori yang sama dengan Ferdium, Rambox, dan Franz: menyatukan banyak web app dalam satu aplikasi desktop. Tabel ini membandingkan hal-hal yang bisa diverifikasi: angka yang tidak kami ukur sendiri kami kosongkan, bukan kami karang.</p>
 
@@ -28,6 +34,7 @@ import { base } from '../lib/site';
               <th scope="col">Franz</th>
             </tr>
           </thead>
+
           <tbody>
             <tr>
               <th scope="row">Teknologi</th>
@@ -36,6 +43,7 @@ import { base } from '../lib/site';
               <td>Electron</td>
               <td>Electron</td>
             </tr>
+
             <tr>
               <th scope="row">Pemakaian RAM terukur*</th>
               <td class="hl">±860 MB</td>
@@ -43,13 +51,15 @@ import { base } from '../lib/site';
               <td>–</td>
               <td>–</td>
             </tr>
+
             <tr>
               <th scope="row">Ukuran installer</th>
-              <td class="hl">Setup 2,24 MB (MSI 3,35 MB, Portable 3,06 MB)</td>
+              <td class="hl">Setup 2,25 MB (MSI 3,34 MB, Portable 3,06 MB)</td>
               <td>–</td>
               <td>–</td>
               <td>–</td>
             </tr>
+
             <tr>
               <th scope="row">Lisensi</th>
               <td class="hl">MIT, open source</td>
@@ -57,6 +67,7 @@ import { base } from '../lib/site';
               <td>Komersial (proprietary)</td>
               <td>Komersial (proprietary)</td>
             </tr>
+
             <tr>
               <th scope="row">Harga</th>
               <td class="hl">Gratis: semua fitur terbuka untuk semua orang</td>
@@ -64,6 +75,7 @@ import { base } from '../lib/site';
               <td>Gratis terbatas; fitur lanjutan seperti workspace dan multi-login ada di Pro, $7/bln</td>
               <td>Berbayar; versi gratisnya membatasi pemakaian</td>
             </tr>
+
             <tr>
               <th scope="row">Batas layanan yang menyala</th>
               <td class="hl">Bisa diatur eksplisit: 1, 2, 3, 5, atau tanpa batas, dengan eviction LRU</td>
@@ -71,6 +83,7 @@ import { base } from '../lib/site';
               <td>Hibernasi layanan</td>
               <td>–</td>
             </tr>
+
             <tr>
               <th scope="row">Platform</th>
               <td class="hl">Windows 10/11 saja</td>
@@ -78,13 +91,15 @@ import { base } from '../lib/site';
               <td>Windows, macOS, Linux</td>
               <td>Windows, macOS, Linux</td>
             </tr>
+
           </tbody>
         </table>
       </div>
 
       <div class="note">
-        <p><strong>*Sumber angka.</strong> Pemakaian RAM diukur oleh pembuat Sodium pada pemakaian nyata (November 2026) dengan WhatsApp dan Google AI Studio hidup bersamaan: Sodium ±860 MB, Ferdium 1.022,6 MB. Ukuran installer adalah ukuran file rilis Sodium v0.16.5 di GitHub Releases. Informasi kompetitor diringkas dari situs resmi masing-masing per 1 Desember 2026. Tanda "–" berarti kami tidak punya pengukuran yang bisa dipertanggungjawabkan untuk sel itu.</p>
+        <p><strong>*Sumber angka.</strong> Pemakaian RAM diukur oleh pembuat Sodium pada pemakaian nyata (November 2026) dengan WhatsApp dan Google AI Studio hidup bersamaan: Sodium ±860 MB, Ferdium 1.022,6 MB. Ukuran installer adalah ukuran file rilis Sodium v0.16.7 di GitHub Releases. Informasi kompetitor diringkas dari situs resmi masing-masing per 1 Desember 2026. Tanda "–" berarti kami tidak punya pengukuran yang bisa dipertanggungjawabkan untuk sel itu.</p>
       </div>
+
     </div>
   </section>
 
@@ -96,20 +111,26 @@ import { base } from '../lib/site';
           <h3>Hanya Windows</h3>
           <p>Sodium saat ini hanya untuk Windows 10/11. Ferdium, Rambox, dan Franz tersedia juga untuk macOS dan Linux, bila kamu memakai sistem itu, Sodium belum bisa membantumu.</p>
         </div>
+
         <div class="card">
           <h3>Tidak ada sinkronisasi antar komputer</h3>
           <p>Ferdium menawarkan sinkronisasi lewat akun. Sodium sengaja tidak menjalankan server dan tidak mewajibkan akun; konsekuensinya, susunan layananmu tinggal di satu perangkat.</p>
         </div>
+
         <div class="card">
           <h3>Badge mengikuti layanan yang hidup</h3>
           <p>Badge unread dibaca dari judul halaman layanan, jadi layanan yang ditidurkan demi hemat RAM tidak memperbarui badge sampai dibuka lagi. Kamu mengatur sendiri keseimbangannya lewat batas Hidup Bareng.</p>
         </div>
+
       </div>
+
       <div class="cta-final" style="margin-top:44px">
         <h2>Semua fitur terbuka, tanpa versi berbayar</h2>
         <p>Bila kamu pengguna Windows, Sodium memberi semua fiturnya tanpa biaya apa pun.</p>
         <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
       </div>
+
     </div>
   </section>
+
 </Base>

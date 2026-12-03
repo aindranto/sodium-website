@@ -1,19 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+
 const releases = 'https://github.com/aindranto/Sodium/releases';
+
 const latest = 'https://github.com/aindranto/Sodium/releases/latest';
+
 
 const files = [
   {
     nama: 'Setup (.exe)',
-    ukuran: '2,24',
+    ukuran: '2,25',
     satuan: 'MB',
     rekomendasi: 'Paling disarankan',
     isi: 'Installer biasa untuk kebanyakan pengguna. Klik dua kali, ikuti langkahnya, Sodium langsung terpasang dan siap dipakai. Update berikutnya berjalan mandiri dari dalam aplikasi.',
   },
   {
     nama: 'MSI (.msi)',
-    ukuran: '3,35',
+    ukuran: '3,34',
     satuan: 'MB',
     rekomendasi: 'Untuk admin / deployment',
     isi: 'Paket installer Windows Installer. Cocok bila kamu mengelola banyak komputer atau memasang lewat kebijakan grup (group policy) di kantor.',
@@ -27,17 +30,20 @@ const files = [
   },
 ];
 ---
+
 <Base
-  title="Download Sodium v0.16.5 untuk Windows"
-  description="Download Sodium v0.16.5 untuk Windows 10/11: Setup 2,24 MB, MSI 3,35 MB, atau Portable 3,06 MB. Gratis dan open source (MIT)."
+  title="Download Sodium v0.16.7 untuk Windows"
+  description="Download Sodium v0.16.7 untuk Windows 10/11: Setup 2,25 MB, MSI 3,34 MB, atau Portable 3,06 MB. Gratis dan open source (MIT)."
   current="download"
 >
+
   <section>
     <div class="wrap">
       <h1>Download Sodium</h1>
-      <p class="lead">Versi terbaru: <strong>v0.16.5</strong> (Latest). Untuk Windows 10 dan Windows 11, 64-bit. Gratis, berlisensi MIT, tanpa akun wajib.</p>
+      <p class="lead">Versi terbaru: <strong>v0.16.7</strong> (Latest). Untuk Windows 10 dan Windows 11, 64-bit. Gratis, berlisensi MIT, tanpa akun wajib.</p>
+
       <div class="badges">
-        <span class="badge">v0.16.5 · Latest</span>
+        <span class="badge">v0.16.7 · Latest</span>
         <span class="badge">Windows 10 / 11</span>
         <span class="badge">Lisensi MIT</span>
       </div>
@@ -49,6 +55,7 @@ const files = [
             <h3 style="margin-top:14px">{f.nama}</h3>
             <p class="size">{f.ukuran} <small>{f.satuan}</small></p>
             <p>{f.isi}</p>
+
             <p><a class="btn btn-accent btn-sm" href={latest} target="_blank" rel="noopener">Download dari GitHub Releases</a></p>
           </div>
         ))}
@@ -57,8 +64,10 @@ const files = [
       <div class="note">
         <p><strong>Hanya download dari sumber resmi.</strong> File Sodium resmi hanya tersedia di GitHub Releases pada repo <a href={releases} target="_blank" rel="noopener">github.com/aindranto/Sodium</a>. Jangan download Sodium dari situs lain: file dari sumber tidak resmi bisa saja sudah diubah.</p>
       </div>
+
     </div>
   </section>
+
 
   <section class="soft">
     <div class="wrap">
@@ -68,9 +77,10 @@ const files = [
           <span class="step-num">1</span>
           <div>
             <h3>Download file Setup</h3>
-            <p style="color:var(--muted);margin:0">Klik tombol Setup di atas. Kamu akan diarahkan ke GitHub Releases: pilih file Setup v0.16.5 (2,24 MB).</p>
+            <p style="color:var(--muted);margin:0">Klik tombol Setup di atas. Kamu akan diarahkan ke GitHub Releases: pilih file Setup v0.16.7 (2,25 MB).</p>
           </div>
         </div>
+
         <div class="step">
           <span class="step-num">2</span>
           <div>
@@ -78,6 +88,7 @@ const files = [
             <p style="color:var(--muted);margin:0">Klik dua kali file yang terdownload, lalu ikuti langkah pemasangannya sampai selesai. Bila Windows menampilkan peringatan SmartScreen, pilih "More info" lalu "Run anyway". Aplikasi ini open source dan belum memakai sertifikat berbayar.</p>
           </div>
         </div>
+
         <div class="step">
           <span class="step-num">3</span>
           <div>
@@ -85,9 +96,11 @@ const files = [
             <p style="color:var(--muted);margin:0">Buka Sodium. WhatsApp tersedia sebagai layanan awal. Tambahkan layanan lain dari katalog (31+ layanan) atau lewat URL custom apa pun, lalu atur batas Hidup Bareng sesuai kebutuhanmu.</p>
           </div>
         </div>
+
       </div>
     </div>
   </section>
+
 
   <section>
     <div class="wrap">
@@ -97,14 +110,19 @@ const files = [
           <h3>Sistem operasi</h3>
           <p>Windows 10 atau Windows 11 (64-bit). Sodium memakai WebView2 bawaan Windows, di Windows 10/11 umumnya sudah tersedia.</p>
         </div>
+
         <div class="card">
           <h3>Update berikutnya</h3>
           <p>Tidak perlu download manual lagi. Sodium memeriksa dan memasang update secara mandiri, dan semua versi sebelumnya tetap tersedia di <a href={releases} target="_blank" rel="noopener">GitHub Releases</a>.</p>
         </div>
+
       </div>
+
       <div class="note">
         <p><strong>Mencari versi Beta?</strong> Panel AI Gemini hanya ada di branch Beta (prerelease v0.17.0-beta.1) dan terpisah dari versi standar di halaman ini. Versi Beta bersifat eksperimental.</p>
       </div>
+
     </div>
   </section>
+
 </Base>

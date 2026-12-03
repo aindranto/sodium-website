@@ -1,20 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+
 import { base } from '../lib/site';
+
 const gh = 'https://github.com/aindranto/Sodium';
+
 ---
+
 <Base
   title="Tentang Sodium: Dibangun clean-room dengan Tauri karena Ferdium terasa berat"
   description="Cerita Sodium: ditulis ulang dari nol dengan Tauri 2 + Rust, berlisensi MIT, dibuat oleh Agung Indra Oktoverianto. Penerus ide Franz dan Ferdium, bukan fork-nya."
   current="tentang"
 >
+
   <section>
     <div class="wrap">
+
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href={base}>Beranda</a>
         <span class="sep">/</span>
         <span aria-current="page">Tentang</span>
       </nav>
+
       <h1>Tentang Sodium</h1>
       <p class="lead">Sodium lahir dari keluhan sederhana: aplikasi penyatu web app yang ada terasa terlalu berat untuk pekerjaan sehari-hari.</p>
 
@@ -23,15 +30,18 @@ const gh = 'https://github.com/aindranto/Sodium';
           <h3>Kenapa dibuat</h3>
           <p>Ferdium (aplikasi sejenis yang populer) memakai RAM terukur 1.022,6 MB hanya untuk WhatsApp dan Google AI Studio yang hidup bersamaan. Penyebabnya struktural: ia berbasis Electron, yang pada dasarnya membundel satu browser utuh ke dalam aplikasi. Sodium menjawabnya di fondasi: mengganti Electron dengan Tauri.</p>
         </div>
+
         <div class="card">
           <h3>Clean-room, bukan fork</h3>
-          <p>Sodium ditulis dari nol (clean-room) dengan Tauri 2, Rust, dan WebView2 yang sudah menjadi bawaan Windows. Tidak ada kode Ferdium atau Franz di dalamnya. Hasilnya terukur: RAM ±860 MB pada pemakaian yang sama, dan installer Setup hanya 2,24 MB.</p>
+          <p>Sodium ditulis dari nol (clean-room) dengan Tauri 2, Rust, dan WebView2 yang sudah menjadi bawaan Windows. Tidak ada kode Ferdium atau Franz di dalamnya. Hasilnya terukur: RAM ±860 MB pada pemakaian yang sama, dan installer Setup hanya 2,25 MB.</p>
         </div>
+
       </div>
 
       <div class="note">
         <p><strong>Asal nama.</strong> "So" diambil dari <em>Social</em>, dan "Na" adalah simbol unsur natrium (sodium), mengikuti tradisi penamaan unsur pada Ferdium, sekaligus salah satu logam paling ringan. Ringan memang tujuan utamanya.</p>
       </div>
+
     </div>
   </section>
 
@@ -46,6 +56,7 @@ const gh = 'https://github.com/aindranto/Sodium';
             <p style="color:var(--muted);margin:0">Pelopor kategori aplikasi penyatu layanan pesan dan web app. Model berbayarnya yang membatasi pemakaian membuat komunitas mencari alternatif.</p>
           </div>
         </div>
+
         <div class="step">
           <span class="step-num">2</span>
           <div>
@@ -53,6 +64,7 @@ const gh = 'https://github.com/aindranto/Sodium';
             <p style="color:var(--muted);margin:0">Hard-fork Franz yang open source (Apache-2.0) dan gratis, membuktikan kategori ini bisa hidup tanpa batasan. Namun fondasi Electron-nya tetap berat.</p>
           </div>
         </div>
+
         <div class="step">
           <span class="step-num">3</span>
           <div>
@@ -60,6 +72,7 @@ const gh = 'https://github.com/aindranto/Sodium';
             <p style="color:var(--muted);margin:0">Penerus idenya, bukan keturunan kodenya: ditulis ulang clean-room dengan Tauri agar jauh lebih ringan, dengan kendali eksplisit atas berapa layanan yang hidup bersamaan.</p>
           </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -69,23 +82,29 @@ const gh = 'https://github.com/aindranto/Sodium';
       <h2>Status proyek</h2>
       <div class="grid grid-2">
         <div class="card">
-          <h3>Versi standar: v0.16.5</h3>
-          <p>Pengembangan fitur baru di versi standar (branch <em>main</em>) sedang dibekukan secara sadar di v0.16.5 agar aplikasi tetap stabil dan ramping. Perbaikan bug dari pemakaian sehari-hari tetap ditangani. Versi standar tidak akan ditambahi fitur AI.</p>
+          <h3>Versi standar: v0.16.7</h3>
+          <p>Pengembangan fitur baru di versi standar (branch <em>main</em>) sedang dibekukan secara sadar di v0.16.7 agar aplikasi tetap stabil dan ramping. Perbaikan bug dari pemakaian sehari-hari tetap ditangani. Versi standar tidak akan ditambahi fitur AI.</p>
         </div>
+
         <div class="card">
           <h3>AI hidup di Beta, terpisah</h3>
           <p>Eksperimen Panel AI Gemini Native berjalan di branch khusus <em>beta</em> pada repo yang sama dan dirilis sebagai prerelease terpisah. Keputusan pembuatnya: AI permanen terpisah, branch <em>main</em> bersih total. Detailnya di halaman <a href={`${base}beta/`}>Beta</a>.</p>
         </div>
+
       </div>
 
       <div class="card" style="margin-top:20px">
         <h3>Pembuat &amp; lisensi</h3>
         <p>Sodium dibuat dan dirawat oleh <strong>Agung Indra Oktoverianto</strong>. Kode sumbernya terbuka di GitHub dan dirilis di bawah <strong>lisensi MIT</strong>, gratis dipakai siapa pun, termasuk untuk keperluan komersial, selama pemberitahuan lisensinya disertakan.</p>
+
         <p style="margin:0">
           <a class="btn btn-accent btn-sm" href={gh} target="_blank" rel="noopener">Sodium di GitHub</a>
           <a class="btn btn-ghost btn-sm" href={`${gh}/blob/main/LICENSE`} target="_blank" rel="noopener">Baca lisensi MIT</a>
         </p>
+
       </div>
+
     </div>
   </section>
+
 </Base>
