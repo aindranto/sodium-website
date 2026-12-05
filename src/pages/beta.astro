@@ -4,8 +4,8 @@ import { base } from '../lib/site';
 const releases = 'https://github.com/aindranto/Sodium/releases';
 ---
 <Base
-  title="Sodium Beta: Panel AI Gemini Native (Prerelease Eksperimental)"
-  description="Sodium Beta adalah jalur prerelease terpisah berisi Panel AI Gemini Native. Versi standar tetap bersih tanpa AI. Beta bersifat eksperimental."
+  title="Sodium Beta: Dibekukan (Tidak Tersedia)"
+  description="Jalur Beta AI Sodium dibekukan sejak 5 Desember 2026. Tidak ada versi Beta yang tersedia untuk diunduh. Versi standar v0.16.8 tetap tersedia."
   current="beta"
 >
   <section>
@@ -16,47 +16,26 @@ const releases = 'https://github.com/aindranto/Sodium/releases';
         <span aria-current="page">Beta</span>
       </nav>
       <div class="badges">
-        <span class="badge">Prerelease · Eksperimental</span>
-        <span class="badge">v0.17.0-beta.1</span>
-        <span class="badge">Terpisah dari versi standar</span>
+        <span class="badge">Dibekukan 5 Desember 2026</span>
+        <span class="badge">Tidak ada unduhan Beta</span>
       </div>
       <h1>Sodium Beta</h1>
-      <p class="lead">Beta adalah jalur rilis terpisah untuk bereksperimen, saat ini berisi Panel AI Gemini Native. Beta bukan pengganti versi standar, dan fitur Beta tidak akan mengalir masuk ke versi standar.</p>
+      <p class="lead">Jalur Beta AI Sodium dibekukan sejak 5 Desember 2026 untuk pengerjaan ulang keamanan. Tidak ada versi Beta yang tersedia untuk diunduh saat ini.</p>
 
       <div class="note">
-        <p><strong>Peringatan.</strong> Versi Beta bersifat eksperimental: fitur bisa berubah, belum selesai, atau berhenti dikembangkan kapan pun, dan kestabilannya tidak dijanjikan setara versi standar. Pakai Beta hanya bila kamu memang ingin mencoba dan memahami risikonya.</p>
-      </div>
-
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>Panel AI Gemini Native</h3>
-          <p>Panel asisten AI yang menempel mengikuti pola panel bawaan Sodium, memakai model Gemini (bawaan: gemini-3.8-flash). Panel ini asli bagian dari aplikasi Beta, bukan layanan web yang dibungkus.</p>
-        </div>
-        <div class="card">
-          <h3>API key milikmu, tersimpan lokal</h3>
-          <p>Panel AI memakai API key Gemini milikmu sendiri dari Google AI Studio. Kuncinya tersimpan lokal di perangkatmu, tidak dikirim ke server Sodium (Sodium memang tidak punya server). Biaya dan kuota API adalah urusan akun Google-mu sendiri.</p>
-        </div>
-        <div class="card">
-          <h3>Kenapa dipisah selamanya?</h3>
-          <p>Ini keputusan sadar pembuatnya: versi standar harus tetap ringan, fokus, dan bersih. AI adalah eksperimen yang arahnya bisa berubah, jadi ia tinggal di branch khusus <em>beta</em> pada repo yang sama. Branch beta menyerap basis kode versi standar terbaru, tetapi tidak ada kode AI yang mengalir balik ke versi standar.</p>
-        </div>
-        <div class="card">
-          <h3>Dasar yang sama dengan standar</h3>
-          <p>Beta v0.17.0-beta.1 dibangun di atas basis versi standar v0.16.5, jadi seluruh fitur standar (Hidup Bareng + LRU, Split View, Mode Senyap, Kunci PIN, dan lainnya) ikut terbawa, ditambah Panel AI di atasnya.</p>
-        </div>
+        <p><strong>Yang dulu ada di sini.</strong> Beta adalah jalur rilis terpisah yang dulu berisi Panel AI Gemini Native, terpisah dari versi standar. Prerelease terakhirnya sudah ditarik dan tidak lagi tersedia. Versi standar tetap bersih tanpa AI dan tetap dikembangkan seperti biasa.</p>
       </div>
     </div>
   </section>
 
   <section class="soft">
     <div class="wrap cta-final">
-      <h2>Mau mencoba Beta?</h2>
-      <p>Prerelease v0.17.0-beta.1 tersedia di GitHub Releases, ditandai jelas sebagai prerelease di sana.</p>
+      <h2>Pakai versi standar saja</h2>
+      <p>Versi standar v0.16.8 adalah satu-satunya versi Sodium yang tersedia saat ini.</p>
       <p>
-        <a class="btn btn-accent" href={releases} target="_blank" rel="noopener">Lihat prerelease di GitHub</a>
-        <a class="btn btn-ghost" href={`${base}download/`}>Download versi standar (disarankan)</a>
+        <a class="btn btn-accent" href={`${base}download/`}>Download versi standar v0.16.8</a>
+        <a class="btn btn-ghost" href={releases} target="_blank" rel="noopener">Lihat rilis standar di GitHub</a>
       </p>
-      <p>Untuk pemakaian sehari-hari, versi standar v0.16.5 di halaman Download tetap pilihan yang disarankan.</p>
     </div>
   </section>
 </Base>
