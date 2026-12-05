@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 
+import { base } from '../lib/site';
+
 const releases = 'https://github.com/aindranto/Sodium/releases';
 
 const latest = 'https://github.com/aindranto/Sodium/releases/latest';
@@ -117,7 +119,7 @@ const files = [
       </div>
 
       <div class="note">
-        <p><strong>Mencari versi Beta?</strong> Panel AI Gemini hanya ada di branch Beta (prerelease v0.17.0-beta.1) dan terpisah dari versi standar di halaman ini. Versi Beta bersifat eksperimental.</p>
+        <p><strong>Mencari versi Beta?</strong> Jalur Beta AI dibekukan sejak 5 Desember 2026 dan tidak ada versi Beta yang tersedia. Versi standar v0.16.8 di halaman ini adalah satu-satunya versi Sodium yang tersedia. Detailnya di halaman <a href={`${base}beta/`}>Beta</a>.</p>
       </div>
 
     </div>
