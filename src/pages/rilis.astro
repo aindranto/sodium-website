@@ -9,8 +9,13 @@ const ghReleases = 'https://github.com/aindranto/Sodium/releases';
 
 const versi = [
   {
-    v: 'v0.16.7',
+    v: 'v0.16.8',
     label: 'Terbaru · Latest',
+    isi: 'Kunci seleksi teks UI dan keamanan impor config: teks antarmuka tidak lagi bisa diblok atau diseret seperti halaman web (kolom input tetap bisa diseleksi), dan kunci skrip adblock tidak lagi ikut impor atau ekspor config. Rilis ini hanya membawa Setup dan MSI; portable tidak tersedia.',
+  },
+  {
+    v: 'v0.16.7',
+    label: '',
     isi: 'Perbaikan fokus keyboard command palette: shortcut Alt+Space, Ctrl+, dan Alt+Shift+L kini memindahkan fokus ke panel UI sebelum membuka, jadi palette bisa langsung dipakai dari keyboard tanpa klik mouse dulu.',
   },
   {
@@ -71,7 +76,7 @@ const versi = [
 
 <Base
   title="Rilis Sodium: Riwayat Versi & Changelog Ringkas"
-  description="Timeline rilis Sodium dari v0.12.0 sampai v0.16.7: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, dan rangkaian perbaikan v0.16.x. Detail lengkap di GitHub Releases."
+  description="Timeline rilis Sodium dari v0.12.0 sampai v0.16.8: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, dan rangkaian perbaikan v0.16.x. Detail lengkap di GitHub Releases."
   current="rilis"
 >
 
@@ -105,7 +110,7 @@ const versi = [
 
       <div class="cta-final" style="margin-top:30px">
         <h2>Pakai versi terbaru</h2>
-        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.16.7 sekarang dari halaman Download.</p>
+        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.16.8 sekarang dari halaman Download.</p>
         <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
       </div>
 
