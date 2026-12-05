@@ -23,15 +23,19 @@ const files = [
     rekomendasi: 'Untuk admin / deployment',
     isi: 'Paket installer Windows Installer. Cocok bila kamu mengelola banyak komputer atau memasang lewat kebijakan grup (group policy) di kantor.',
   },
+  {
+    nama: 'Portable (.zip)',
+    ukuran: '3,06',
+    satuan: 'MB',
+    rekomendasi: 'Tanpa install',
+    isi: 'Tanpa instalasi: ekstrak file zip-nya lalu jalankan Sodium langsung. Cocok bila kamu memakai komputer lain atau membawa Sodium di flashdisk.',
+  },
 ];
-
-// Portable (.zip) tidak tersedia di v0.16.8: rilis ini hanya membawa Setup
-// dan MSI. Versi portable terakhir ada di rilis v0.16.7 di GitHub Releases.
 ---
 
 <Base
   title="Download Sodium v0.16.8 untuk Windows"
-  description="Download Sodium v0.16.8 untuk Windows 10/11: Setup 2,25 MB, MSI 3,34 MB. Gratis dan open source (MIT)."
+  description="Download Sodium v0.16.8 untuk Windows 10/11: Setup 2,25 MB, MSI 3,34 MB, Portable 3,06 MB. Gratis dan open source (MIT)."
   current="download"
 >
 
@@ -58,8 +62,6 @@ const files = [
           </div>
         ))}
       </div>
-
-      <p style="color:var(--muted)">Portable (.zip) tidak tersedia di v0.16.8. Versi portable terakhir ada di rilis v0.16.7 di GitHub Releases.</p>
 
       <div class="note">
         <p><strong>Hanya download dari sumber resmi.</strong> File Sodium resmi hanya tersedia di GitHub Releases pada repo <a href={releases} target="_blank" rel="noopener">github.com/aindranto/Sodium</a>. Jangan download Sodium dari situs lain: file dari sumber tidak resmi bisa saja sudah diubah.</p>
