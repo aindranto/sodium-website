@@ -19,9 +19,13 @@ import { base } from '../../lib/site';
   <h2>Mengunci dan membuka</h2>
   <ul>
     <li>Tekan <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> untuk <strong>mengunci Sodium seketika</strong>, berguna saat meninggalkan meja.</li>
+    <li>Klik tombol gembok di sidebar untuk mengunci dengan sekali klik.</li>
     <li>Untuk membuka, masukkan PIN yang sudah kamu atur, atau gunakan Windows Hello bila sudah diaktifkan.</li>
     <li>Selama terkunci, tampilan layanan tertutup di balik layar kunci.</li>
   </ul>
+
+  <h2>Kapan kunci aktif</h2>
+  <p>Di seksi Keamanan, pilih kapan kunci aktif: <strong>"Saat aplikasi dibuka lagi"</strong> (bawaan — aplikasi selalu terkunci saat dibuka) atau <strong>"Setelah tidak aktif"</strong> (aplikasi terbuka tanpa kunci sesudah dimulai ulang, sampai batas idle yang kamu atur tercapai).</p>
 
   <h2>Bagaimana PIN-mu disimpan</h2>
   <p>PIN tidak disimpan sebagai teks biasa. Sodium mengamankannya dengan <strong>DPAPI</strong>: fasilitas enkripsi bawaan Windows yang mengikat data terenkripsi ke akun Windows-mu di komputer itu. PIN-mu tidak pernah dikirim ke mana pun; tidak ada server Sodium yang menerimanya.</p>

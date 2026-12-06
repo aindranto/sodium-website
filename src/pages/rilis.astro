@@ -9,8 +9,13 @@ const ghReleases = 'https://github.com/aindranto/Sodium/releases';
 
 const versi = [
   {
-    v: 'v0.16.8',
+    v: 'v0.17.0',
     label: 'Terbaru · Latest',
+    isi: 'Kelola kelompok: ganti nama kelompok dan geser kelompok seblok lewat tombol di header kelompok atau menu klik kanan; nama kelompok selalu tampil kapital tiap kata. Tampilan Pengaturan baru dengan saklar dan grup yang bisa dilipat, tombol kunci di sidebar, dan delapan perbaikan dari audit UI, sistem, flow, dan keamanan.',
+  },
+  {
+    v: 'v0.16.8',
+    label: '',
     isi: 'Kunci seleksi teks UI dan keamanan impor config: teks antarmuka tidak lagi bisa diblok atau diseret seperti halaman web (kolom input tetap bisa diseleksi), dan kunci skrip adblock tidak lagi ikut impor atau ekspor config. Tersedia sebagai Setup, MSI, dan Portable (3,06 MB).',
   },
   {
@@ -76,7 +81,7 @@ const versi = [
 
 <Base
   title="Rilis Sodium: Riwayat Versi & Changelog Ringkas"
-  description="Timeline rilis Sodium dari v0.12.0 sampai v0.16.8: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, dan rangkaian perbaikan v0.16.x. Detail lengkap di GitHub Releases."
+  description="Timeline rilis Sodium dari v0.12.0 sampai v0.17.0: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
   current="rilis"
 >
 
@@ -95,7 +100,7 @@ const versi = [
       <p><a class="btn btn-accent" href={ghReleases} target="_blank" rel="noopener">Buka GitHub Releases</a></p>
 
       <div class="note">
-        <p><strong>Catatan arah pengembangan:</strong> sejak v0.16.2, pengembangan fitur baru di versi standar <strong>dibekukan (freeze)</strong>: rilis berikutnya di jalur ini berfokus pada perbaikan dari pemakaian nyata. Fitur eksperimental, termasuk Panel AI, dulu hidup terpisah di jalur Beta; jalur Beta dibekukan sejak 5 Desember 2026 dan tidak ada versi Beta yang tersedia. Detailnya di halaman <a href={`${base}beta/`}>Beta</a>.</p>
+        <p><strong>Catatan arah pengembangan:</strong> sejak v0.16.2, pengembangan fitur baru di versi standar <strong>dibekukan (freeze)</strong>: rilis berikutnya di jalur ini berfokus pada perbaikan dari pemakaian nyata, dengan satu pengecualian di v0.17.0 untuk kelola kelompok (ganti nama dan geser kelompok). Fitur eksperimental, termasuk Panel AI, dulu hidup terpisah di jalur Beta; jalur Beta dibekukan sejak 5 Desember 2026 dan tidak ada versi Beta yang tersedia. Detailnya di halaman <a href={`${base}beta/`}>Beta</a>.</p>
       </div>
 
       <div class="timeline">
@@ -110,7 +115,7 @@ const versi = [
 
       <div class="cta-final" style="margin-top:30px">
         <h2>Pakai versi terbaru</h2>
-        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.16.8 sekarang dari halaman Download.</p>
+        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.17.0 sekarang dari halaman Download.</p>
         <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
       </div>
 
