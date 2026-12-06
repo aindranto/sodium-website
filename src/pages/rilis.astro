@@ -9,8 +9,13 @@ const ghReleases = 'https://github.com/aindranto/Sodium/releases';
 
 const versi = [
   {
-    v: 'v0.17.2',
+    v: 'v0.17.3',
     label: 'Terbaru · Latest',
+    isi: 'Perbaikan sidebar yang terjepit saat layanan penuh: tile layanan kini tetap 48px dan daftar menggelinding, dengan gradasi pudar sebagai petunjuk gulir; posisi gulir bertahan saat ganti layanan dan tile aktif digeser ke tampilan.',
+  },
+  {
+    v: 'v0.17.2',
+    label: '',
     isi: 'Audit ulang UI, sistem, flow, dan keamanan: 31 perbaikan (13 Sedang, 18 Rendah; tanpa Kritis atau Tinggi). Hash installer kini dihitung ulang sesaat sebelum Instal, tombol folder riwayat unduhan memakai gerbang sesi, dan simpan konfigurasi tidak lagi saling menimpa dengan ganti PIN.',
   },
   {
@@ -91,7 +96,7 @@ const versi = [
 
 <Base
   title="Rilis Sodium: Riwayat Versi & Changelog Ringkas"
-  description="Timeline rilis Sodium dari v0.12.0 sampai v0.17.2: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
+  description="Timeline rilis Sodium dari v0.12.0 sampai v0.17.3: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
   current="rilis"
 >
 
@@ -125,7 +130,7 @@ const versi = [
 
       <div class="cta-final" style="margin-top:30px">
         <h2>Pakai versi terbaru</h2>
-        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.17.2 sekarang dari halaman Download.</p>
+        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.17.3 sekarang dari halaman Download.</p>
         <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
       </div>
 
