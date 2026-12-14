@@ -9,8 +9,13 @@ const ghReleases = 'https://github.com/aindranto/Sodium/releases';
 
 const versi = [
   {
-    v: 'v0.18.3',
+    v: 'v0.19.0',
     label: 'Terbaru · Latest',
+    isi: 'Daftar notifikasi bisa di-pin tetap terbuka sambil pindah layanan; membuka unduhan menukar isi panel untuk sementara, lalu klik di luar mengembalikan daftar notifikasi. Keadaan pin diingat antar sesi. Layanan nonaktif kini diparkir di tombol bawah sidebar dan dibuka dari grid untuk mengaktifkan lagi, sesi login tetap utuh. Panel terbuka di mode split tidak lagi menghilangkan layanan pendamping.',
+  },
+  {
+    v: 'v0.18.3',
+    label: '',
     isi: 'Saring daftar layanan di Pengaturan menurut nama, alamat, atau kelompok, lengkap dengan hitungan hasil. Bar atas kini punya tombol kembali dan maju mengikuti riwayat halaman layanan, plus tombol salin alamat. Webview layanan yang crash dipulihkan otomatis satu kali, sesudahnya tampil panel pemulihan; sesi login tetap tersimpan.',
   },
   {
@@ -116,7 +121,7 @@ const versi = [
 
 <Base
   title="Rilis Sodium: Riwayat Versi & Changelog Ringkas"
-  description="Timeline rilis Sodium dari v0.12.0 sampai v0.18.3: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
+  description="Timeline rilis Sodium dari v0.12.0 sampai v0.19.0: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
   current="rilis"
 >
 
@@ -150,7 +155,7 @@ const versi = [
 
       <div class="cta-final" style="margin-top:30px">
         <h2>Pakai versi terbaru</h2>
-        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.18.3 sekarang dari halaman Download.</p>
+        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.19.0 sekarang dari halaman Download.</p>
         <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
       </div>
 
