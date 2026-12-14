@@ -16,7 +16,7 @@ const kelompok = [
     judul: 'Produktivitas',
     path: 'M4 5h16v14H4zM12 5v14',
     isi: 'Split View untuk dua layanan berdampingan, Command Palette (Alt+Space) untuk melompat tanpa mouse, dan Panel Pengaturan terpadu (Ctrl+,) sebagai satu rumah bagi semua setelan.',
-    poin: ['Split View dua layanan', 'Command Palette Alt+Space', 'Panel Pengaturan terpadu Ctrl+,'],
+    poin: ['Split View dua layanan', 'Command Palette Alt+Space', 'Panel Pengaturan terpadu Ctrl+,', 'Kembali/maju + salin alamat', 'Saring daftar layanan di Pengaturan'],
   },
   {
     href: 'fokus/',
@@ -30,7 +30,7 @@ const kelompok = [
     judul: 'Keamanan & Sistem',
     path: 'M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2',
     isi: 'Kunci PIN + Windows Hello untuk menjaga aplikasi tetap privat, Panel Unduhan untuk mengelola file, adblock bawaan, dan update mandiri tanpa perlu download manual.',
-    poin: ['Kunci PIN 4–6 digit + Windows Hello', 'Panel Unduhan', 'Adblock bawaan & update mandiri'],
+    poin: ['Kunci PIN 4–6 digit + Windows Hello', 'Panel Unduhan', 'Adblock bawaan & update mandiri', 'Pemulihan crash layanan'],
   },
 ];
 
@@ -42,6 +42,8 @@ const semua = [
   'Mode Senyap', 'Jadwal Tenang', 'Badge unread',
   'Kunci PIN + Windows Hello', 'Panel Unduhan', 'Adblock bawaan',
   'Update mandiri', 'Tanpa emoji di antarmuka aplikasi',
+  'Saring daftar layanan di Pengaturan', 'Tombol kembali/maju + salin alamat',
+  'Pemulihan crash layanan otomatis',
 ];
 ---
 <Base
@@ -92,7 +94,7 @@ const semua = [
   <section>
     <div class="wrap cta-final">
       <h2>Coba sendiri semua fitur ini</h2>
-      <p>Download Sodium v0.18.2 untuk Windows: Setup-nya hanya 2,29 MB.</p>
+      <p>Download Sodium v0.18.3 untuk Windows: Setup-nya hanya 2,31 MB.</p>
       <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
     </div>
   </section>
