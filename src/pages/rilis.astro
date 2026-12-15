@@ -9,8 +9,13 @@ const ghReleases = 'https://github.com/aindranto/Sodium/releases';
 
 const versi = [
   {
-    v: 'v0.19.1',
+    v: 'v0.19.2',
     label: 'Terbaru · Latest',
+    isi: 'Perbaikan kilasan hitam saat modal ditutup: menutup Pengaturan, katalog layanan, atau panel layanan nonaktif kini langsung menampilkan isi layanan tanpa area hitam sesaat, termasuk saat panel notifikasi ter-pin. Layanan di latar juga tetap terjaga selama Pengaturan dibuka lama, jadi sesi seperti WhatsApp tidak terganggu.',
+  },
+  {
+    v: 'v0.19.1',
+    label: '',
     isi: 'Autolock idle jalan lagi: sejak v0.16.12 mode kunci saat aplikasi dibuka mematikan autolock, sekarang autolock selalu mengikuti durasi di Pengaturan. Penting, durasi bawaannya 15 menit, jadi bila PIN aktif dan durasi bukan Nonaktif, Sodium akan mengunci sendiri sesudah 15 menit tanpa input. Panel layanan nonaktif dibuat ulang sebagai grid tiga kolom per grup dengan pil Aktifkan dan tombol titik tiga. Pindah layanan tidak melompat lagi, termasuk saat panel notifikasi ter-pin dan zoom antar layanan beda persentase. Bar loading tipis di bawah bar atas mengikuti tahapan memuat halaman.',
   },
   {
@@ -126,7 +131,7 @@ const versi = [
 
 <Base
   title="Rilis Sodium: Riwayat Versi & Changelog Ringkas"
-  description="Timeline rilis Sodium dari v0.12.0 sampai v0.19.1: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
+  description="Timeline rilis Sodium dari v0.12.0 sampai v0.19.2: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
   current="rilis"
 >
 
@@ -160,7 +165,7 @@ const versi = [
 
       <div class="cta-final" style="margin-top:30px">
         <h2>Pakai versi terbaru</h2>
-        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.19.1 sekarang dari halaman Download.</p>
+        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.19.2 sekarang dari halaman Download.</p>
         <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
       </div>
 
