@@ -9,8 +9,13 @@ const ghReleases = 'https://github.com/aindranto/Sodium/releases';
 
 const versi = [
   {
-    v: 'v0.19.2',
+    v: 'v0.19.3',
     label: 'Terbaru · Latest',
+    isi: 'Paket pertahanan dari audit keamanan, lima butir: installer update diverifikasi backend (hash, ukuran, dan path dicatat backend, flag UI tidak lagi dipercaya), percobaan PIN dibatasi backend dengan jeda bertahap dan Windows Hello tetap jadi jalan pulang, membuka berkas dibatasi ke unduhan sesi ini dengan konfirmasi untuk berkas eksekutabel, ekspor config membawa schemaVersion dan ekspor lama tetap bisa diimpor, serta pengakuan layanan http tersimpan dan diperiksa backend dengan localhost bebas konfirmasi.',
+  },
+  {
+    v: 'v0.19.2',
+    label: '',
     isi: 'Perbaikan kilasan hitam saat modal ditutup: menutup Pengaturan, katalog layanan, atau panel layanan nonaktif kini langsung menampilkan isi layanan tanpa area hitam sesaat, termasuk saat panel notifikasi ter-pin. Layanan di latar juga tetap terjaga selama Pengaturan dibuka lama, jadi sesi seperti WhatsApp tidak terganggu.',
   },
   {
@@ -131,7 +136,7 @@ const versi = [
 
 <Base
   title="Rilis Sodium: Riwayat Versi & Changelog Ringkas"
-  description="Timeline rilis Sodium dari v0.12.0 sampai v0.19.2: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
+  description="Timeline rilis Sodium dari v0.12.0 sampai v0.19.3: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
   current="rilis"
 >
 
@@ -165,7 +170,7 @@ const versi = [
 
       <div class="cta-final" style="margin-top:30px">
         <h2>Pakai versi terbaru</h2>
-        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.19.2 sekarang dari halaman Download.</p>
+        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.19.3 sekarang dari halaman Download.</p>
         <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
       </div>
 
