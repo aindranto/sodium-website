@@ -9,8 +9,13 @@ const ghReleases = 'https://github.com/aindranto/Sodium/releases';
 
 const versi = [
   {
-    v: 'v0.19.7',
+    v: 'v0.19.8',
     label: 'Terbaru · Latest',
+    isi: 'Penjaga unduhan macet: unduhan yang byte-nya sudah penuh dan berkasnya utuh di disk, tetapi statusnya masih berjalan karena sinyal selesai dari WebView2 tidak datang, kini diselesaikan sendiri oleh Sodium sesudah pemeriksaan ulang beberapa detik. Barisnya pindah ke selesai, chip unduhan hilang, dan riwayat tidak dobel. Unduhan yang dijeda tetap dijeda, penjaga hanya bekerja pada unduhan yang benar-benar sudah penuh dan stabil.',
+  },
+  {
+    v: 'v0.19.7',
+    label: '',
     isi: 'Izin kamera dan mikrofon kini berlaku di jendela panggilan: popup panggilan, seperti panggilan video WhatsApp, menjawab permintaan kamera dan mikrofon dari kebijakan Mikrofon dan kamera layanan asalnya, jadi ganti kamera tidak lagi gagal diam-diam. Layanan yang disetel Tolak tetap ditolak. Baris Mikrofon dan kamera di dialog edit layanan dibuat lebih kelihatan dengan keterangan kegunaannya.',
   },
   {
@@ -146,7 +151,7 @@ const versi = [
 
 <Base
   title="Rilis Sodium: Riwayat Versi & Changelog Ringkas"
-  description="Timeline rilis Sodium dari v0.12.0 sampai v0.19.7: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
+  description="Timeline rilis Sodium dari v0.12.0 sampai v0.19.8: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
   current="rilis"
 >
 
@@ -180,7 +185,7 @@ const versi = [
 
       <div class="cta-final" style="margin-top:30px">
         <h2>Pakai versi terbaru</h2>
-        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.19.7 sekarang dari halaman Download.</p>
+        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.19.8 sekarang dari halaman Download.</p>
         <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
       </div>
 
