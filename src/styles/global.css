@@ -6,7 +6,7 @@
   --text: #1a1a1a;
   --muted: #5c5c55;
   --border: #e6e2d6;
-  --accent: #ffc400;
+  --accent: #f5c518;
   --accent-text: #1a1a1a;
   --accent-strong: #8a6400;
   --shadow: 0 10px 30px rgba(26, 26, 26, 0.08);
@@ -21,7 +21,7 @@
   --text: #f2f0e9;
   --muted: #b3b0a4;
   --border: #33322c;
-  --accent-strong: #ffc400;
+  --accent-strong: #f5c518;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   color-scheme: dark;
 }

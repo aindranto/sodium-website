@@ -9,8 +9,13 @@ const ghReleases = 'https://github.com/aindranto/Sodium/releases';
 
 const versi = [
   {
-    v: 'v0.19.8',
+    v: 'v0.19.9',
     label: 'Terbaru · Latest',
+    isi: 'Logo baru: tile kuning Na diganti spiral obat nyamuk dengan titik kuning di ujung luar, di ikon aplikasi, installer, layar sambutan, dan layar kunci. Satu garis untuk semua layanan, satu titik kuning untuk yang sedang hidup. Gulungannya adalah layanan lain yang ditidurkan di dalam untuk menghemat RAM, titik kuningnya satu layanan yang hidup sekaligus satu elektron terluar sodium. Tidak ada perubahan fitur.',
+  },
+  {
+    v: 'v0.19.8',
+    label: '',
     isi: 'Penjaga unduhan macet: unduhan yang byte-nya sudah penuh dan berkasnya utuh di disk, tetapi statusnya masih berjalan karena sinyal selesai dari WebView2 tidak datang, kini diselesaikan sendiri oleh Sodium sesudah pemeriksaan ulang beberapa detik. Barisnya pindah ke selesai, chip unduhan hilang, dan riwayat tidak dobel. Unduhan yang dijeda tetap dijeda, penjaga hanya bekerja pada unduhan yang benar-benar sudah penuh dan stabil.',
   },
   {
@@ -151,7 +156,7 @@ const versi = [
 
 <Base
   title="Rilis Sodium: Riwayat Versi & Changelog Ringkas"
-  description="Timeline rilis Sodium dari v0.12.0 sampai v0.19.8: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
+  description="Timeline rilis Sodium dari v0.12.0 sampai v0.19.9: Panel Pengaturan terpadu, Mode Senyap, Panel Unduhan, Kunci PIN, kelola kelompok, dan rangkaian perbaikan. Detail lengkap di GitHub Releases."
   current="rilis"
 >
 
@@ -185,7 +190,7 @@ const versi = [
 
       <div class="cta-final" style="margin-top:30px">
         <h2>Pakai versi terbaru</h2>
-        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.19.8 sekarang dari halaman Download.</p>
+        <p>Sodium memperbarui dirinya sendiri, atau pasang v0.19.9 sekarang dari halaman Download.</p>
         <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
       </div>
 
