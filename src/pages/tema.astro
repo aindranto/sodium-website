@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import { base } from '../lib/site';
+import kopi from '../../public/tema/kopi-susu.sodium-theme.json';
+import laut from '../../public/tema/laut-dalam.sodium-theme.json';
+import kertas from '../../public/tema/kertas.sodium-theme.json';
+
+const themes = [
+  { file: 'kopi-susu.sodium-theme.json', mode: 'gelap', baseLabel: 'Graphite', desc: 'Cokelat hangat dan aksen karamel, panel melayang matte.', data: kopi },
+  { file: 'laut-dalam.sodium-theme.json', mode: 'gelap', baseLabel: 'Glass', desc: 'Biru laut dalam dengan blur panel dan aksen cyan.', data: laut },
+  { file: 'kertas.sodium-theme.json', mode: 'terang', baseLabel: 'Obsidian Terang', desc: 'Krem kertas dan aksen cokelat keemasan, datar dan ringan.', data: kertas },
+];
+---
+<Base
+  title="Galeri Tema Sodium"
+  description="Unduh tema custom Sodium sebagai file JSON, lalu impor di Pengaturan Tampilan. Tema baru ditambah di website tanpa menunggu build aplikasi."
+  current="tema"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Beranda</a><span class="sep">/</span><span aria-current="page">Tema</span>
+      </nav>
+      <h1>Galeri Tema</h1>
+      <p class="lead">Tema custom Sodium adalah file JSON berisi token warna saja, bukan plugin dan bukan kode. Unduh tema di sini, impor di aplikasi, lihat pratinjaunya, lalu pakai. Tema baru bisa ditambah di halaman ini tanpa menunggu build aplikasi baru.</p>
+      <p class="lead"><strong>Versi minimum:</strong> Sodium v0.22.0. Impor tema custom tersedia mulai v0.22.0, perbarui Sodium dulu bila versimu lebih lama.</p>
+
+      <h2 style="margin-top:36px">Cara pakai, tiga langkah</h2>
+      <ol>
+        <li>Unduh file tema <code>.sodium-theme.json</code> dari kartu di bawah.</li>
+        <li>Buka Sodium, Pengaturan, Tampilan, lalu tombol <strong>Impor tema</strong> dan pilih file itu.</li>
+        <li>Lihat pratinjau dan peringatan kontras bila ada, lalu <strong>Pakai dan Simpan</strong> atau Batal. Satu tema custom aktif, impor baru menggantikannya.</li>
+      </ol>
+
+      <div class="theme-filter" role="group" aria-label="Filter tema">
+        <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
+        <button type="button" data-filter="terang" aria-pressed="false">Terang</button>
+        <button type="button" data-filter="gelap" aria-pressed="false">Gelap</button>
+      </div>
+
+      <div class="theme-grid">
+        {themes.map((t) => {
+          const k = t.data.tokens;
+          return (
+            <article class="theme-card" data-mode={t.mode}>
+              <div class="theme-preview" style={`background:${k.bg};color:${k.text};border:1px solid ${k.borderStrong};border-radius:${k.radiusXl}px`} aria-hidden="true">
+                <div class="tp-sidebar" style={`background:${k.chrome};border-right:1px solid ${k.border}`}>
+                  <span class="tp-dot" style={`background:${k.accent}`}></span>
+                  <span class="tp-icon" style={`background:${k.raised};border:1px solid ${k.border}`}></span>
+                  <span class="tp-icon" style={`background:${k.raised};border:1px solid ${k.border}`}></span>
+                  <span class="tp-badge">3</span>
+                </div>
+                <div class="tp-main">
+                  <div class="tp-topbar" style={`background:${k.chrome};border:1px solid ${k.border};border-radius:${k.radiusL}px`}>
+                    <strong>{t.data.name}</strong><span style={`color:${k.accentText}`}>Aktif</span>
+                  </div>
+                  <div class="tp-panel" style={`background:${k.panel};border:1px solid ${k.border};border-radius:${k.radiusM}px`}>
+                    <strong>Notifikasi</strong>
+                    <p style={`color:${k.muted}`}>Teks redup tetap terbaca di panel.</p>
+                    <p style={`color:${k.faint}`}>Teks paling redup.</p>
+                    <span class="tp-chip" style={`background:${k.accentDim};color:${k.accentText}`}>Aksen</span>
+                    <span class="tp-danger" style={`background:${k.dangerBg};color:${k.dangerText}`}>Bahaya</span>
+                  </div>
+                </div>
+              </div>
+              <h3>{t.data.name}</h3>
+              <p>{t.desc}</p>
+              <p class="theme-meta">Basis {t.baseLabel} · {t.mode} · aksen <span class="theme-swatch" style={`background:${k.accent}`}></span> {k.accent}</p>
+              <p class="theme-meta">Kontras teks, redup, badge, fokus, dan bahaya sudah diperiksa validator Sodium, tanpa peringatan.</p>
+              <a class="btn btn-accent" href={`${base}tema/${t.file}`} download>Unduh tema {t.data.name}</a>
+            </article>
+          );
+        })}
+      </div>
+
+      <h2 style="margin-top:44px">Aman diimpor</h2>
+      <p>File tema hanya berisi nama, penulis, tema dasar, dan token warna, radius, serta blur terbatas. Tidak ada JavaScript, CSS bebas, font luar, gambar luar, atau alamat jaringan di dalam file. Sodium memvalidasi file sebelum pratinjau, menolak kunci tidak dikenal, dan memberi peringatan kontras. Geometri sidebar, bilah atas, dan panel tetap milik aplikasi, jadi tema tidak bisa menggeser target klik.</p>
+      <p>Tema dari sumber lain tetap melewati validasi yang sama di Sodium. Bila tema sulit dibaca, tombol Kembali ke Obsidian Gelap selalu ada di Pengaturan Tampilan.</p>
+    </div>
+  </section>
+  <style>
+    .theme-filter{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 18px}
+    .theme-filter button{padding:8px 16px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit}
+    .theme-filter button[aria-pressed="true"]{background:#f5c518;color:#14161a;border-color:#f5c518;font-weight:700}
+    .theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+    .theme-card{border:1px solid rgba(128,128,128,.35);border-radius:18px;padding:18px}
+    .theme-preview{display:flex;gap:10px;padding:10px;min-height:190px;overflow:hidden}
+    .tp-sidebar{width:44px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0;position:relative}
+    .tp-dot{width:12px;height:12px;border-radius:50%}
+    .tp-icon{width:26px;height:26px;border-radius:8px}
+    .tp-badge{position:absolute;top:34px;right:2px;background:#d63a40;color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;font-weight:700}
+    .tp-main{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+    .tp-topbar{display:flex;justify-content:space-between;gap:8px;padding:10px 12px}
+    .tp-panel{padding:12px}
+    .tp-panel p{margin:6px 0}
+    .tp-chip,.tp-danger{display:inline-block;border-radius:99px;padding:2px 10px;margin-right:6px;font-size:13px}
+    .theme-meta{font-size:14px;opacity:.85}
+    .theme-swatch{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;border:1px solid rgba(128,128,128,.5)}
+  </style>
+  <script is:inline>
+    document.querySelectorAll('[data-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        var f = btn.getAttribute('data-filter');
+        document.querySelectorAll('.theme-card').forEach(function (card) {
+          card.style.display = f === 'semua' || card.getAttribute('data-mode') === f ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</Base>
