@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+import kopi from '../../../public/tema/kopi-susu.sodium-theme.json';
+import laut from '../../../public/tema/laut-dalam.sodium-theme.json';
+import kertas from '../../../public/tema/kertas.sodium-theme.json';
+
+// Theme names stay as their authors named them; only the page
+// chrome and descriptions are translated.
+const themes = [
+  { file: 'kopi-susu.sodium-theme.json', mode: 'dark', baseLabel: 'Graphite', desc: 'Warm brown with a caramel accent, matte floating panels.', data: kopi },
+  { file: 'laut-dalam.sodium-theme.json', mode: 'dark', baseLabel: 'Glass', desc: 'Deep sea blue with panel blur and a cyan accent.', data: laut },
+  { file: 'kertas.sodium-theme.json', mode: 'light', baseLabel: 'Obsidian Light', desc: 'Paper cream with a golden brown accent, flat and light.', data: kertas },
+];
+---
+<Base
+  title="Sodium Theme Gallery"
+  description="Download Sodium custom themes as JSON files, then import them in Appearance settings. New themes are added on the website without waiting for an app build."
+  current="tema"
+  lang="en"
+  altLangHref={`${base}tema/`}
+  altLangLabel="Bahasa Indonesia"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={base}>Home (ID)</a><span class="sep">/</span><span aria-current="page">Themes</span>
+      </nav>
+      <h1>Theme Gallery</h1>
+      <p class="lead">A Sodium custom theme is a JSON file with colour tokens only, not a plugin and not code. Download a theme here, import it in the app, preview it, then use it. New themes can be added on this page without waiting for a new app build.</p>
+      <p class="lead"><strong>Minimum version:</strong> Sodium v0.22.0. Custom theme import is available from v0.22.0, update Sodium first if your version is older.</p>
+
+      <h2 style="margin-top:36px">How to use, three steps</h2>
+      <ol>
+        <li>Download a <code>.sodium-theme.json</code> theme file from a card below.</li>
+        <li>Open Sodium, Settings, Appearance, then the <strong>Import theme</strong> button and pick that file.</li>
+        <li>Check the preview and any contrast warnings, then <strong>Use and Save</strong> or Cancel. One custom theme is active at a time, a new import replaces it.</li>
+      </ol>
+
+      <div class="theme-filter" role="group" aria-label="Filter themes">
+        <button type="button" data-filter="semua" aria-pressed="true">All</button>
+        <button type="button" data-filter="terang" aria-pressed="false">Light</button>
+        <button type="button" data-filter="gelap" aria-pressed="false">Dark</button>
+      </div>
+
+      <div class="theme-grid">
+        {themes.map((t) => {
+          const k = t.data.tokens;
+          return (
+            <article class="theme-card" data-mode={t.mode === 'light' ? 'terang' : 'gelap'}>
+              <div class="theme-preview" style={`background:${k.bg};color:${k.text};border:1px solid ${k.borderStrong};border-radius:${k.radiusXl}px`} aria-hidden="true">
+                <div class="tp-sidebar" style={`background:${k.chrome};border-right:1px solid ${k.border}`}>
+                  <span class="tp-dot" style={`background:${k.accent}`}></span>
+                  <span class="tp-icon" style={`background:${k.raised};border:1px solid ${k.border}`}></span>
+                  <span class="tp-icon" style={`background:${k.raised};border:1px solid ${k.border}`}></span>
+                  <span class="tp-badge">3</span>
+                </div>
+                <div class="tp-main">
+                  <div class="tp-topbar" style={`background:${k.chrome};border:1px solid ${k.border};border-radius:${k.radiusL}px`}>
+                    <strong>{t.data.name}</strong><span style={`color:${k.accentText}`}>Active</span>
+                  </div>
+                  <div class="tp-panel" style={`background:${k.panel};border:1px solid ${k.border};border-radius:${k.radiusM}px`}>
+                    <strong>Notifications</strong>
+                    <p style={`color:${k.muted}`}>Muted text stays readable on the panel.</p>
+                    <p style={`color:${k.faint}`}>The faintest text.</p>
+                    <span class="tp-chip" style={`background:${k.accentDim};color:${k.accentText}`}>Accent</span>
+                    <span class="tp-danger" style={`background:${k.dangerBg};color:${k.dangerText}`}>Danger</span>
+                  </div>
+                </div>
+              </div>
+              <h3>{t.data.name}</h3>
+              <p>{t.desc}</p>
+              <p class="theme-meta">Base {t.baseLabel} · {t.mode} · accent <span class="theme-swatch" style={`background:${k.accent}`}></span> {k.accent}</p>
+              <p class="theme-meta">Text, muted, badge, focus, and danger contrast checked by the Sodium validator, with no warnings.</p>
+              <a class="btn btn-accent" href={`${base}tema/${t.file}`} download>Download {t.data.name} theme</a>
+            </article>
+          );
+        })}
+      </div>
+
+      <h2 style="margin-top:44px">Safe to import</h2>
+      <p>A theme file only holds a name, an author, a base theme, and limited colour, radius, and blur tokens. There is no JavaScript, free-form CSS, external font, external image, or network address in the file. Sodium validates the file before preview, rejects unknown keys, and warns about contrast. Sidebar, top bar, and panel geometry stay with the app, so a theme cannot move click targets.</p>
+      <p>Themes from other sources go through the same validation in Sodium. If a theme is hard to read, the Back to Obsidian Dark button is always there in Appearance settings.</p>
+    </div>
+  </section>
+  <style>
+    .theme-filter{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 18px}
+    .theme-filter button{padding:8px 16px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit}
+    .theme-filter button[aria-pressed="true"]{background:#f5c518;color:#14161a;border-color:#f5c518;font-weight:700}
+    .theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+    .theme-card{border:1px solid rgba(128,128,128,.35);border-radius:18px;padding:18px}
+    .theme-preview{display:flex;gap:10px;padding:10px;min-height:190px;overflow:hidden}
+    .tp-sidebar{width:44px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0;position:relative}
+    .tp-dot{width:12px;height:12px;border-radius:50%}
+    .tp-icon{width:26px;height:26px;border-radius:8px}
+    .tp-badge{position:absolute;top:34px;right:2px;background:#d63a40;color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;font-weight:700}
+    .tp-main{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+    .tp-topbar{display:flex;justify-content:space-between;gap:8px;padding:10px 12px}
+    .tp-panel{padding:12px}
+    .tp-panel p{margin:6px 0}
+    .tp-chip,.tp-danger{display:inline-block;border-radius:99px;padding:2px 10px;margin-right:6px;font-size:13px}
+    .theme-meta{font-size:14px;opacity:.85}
+    .theme-swatch{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;border:1px solid rgba(128,128,128,.5)}
+  </style>
+  <script is:inline>
+    document.querySelectorAll('[data-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        var f = btn.getAttribute('data-filter');
+        document.querySelectorAll('.theme-card').forEach(function (card) {
+          card.style.display = f === 'semua' || card.getAttribute('data-mode') === f ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</Base>
