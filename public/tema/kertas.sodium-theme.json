@@ -1,0 +1,33 @@
+{
+  "author": "Sodium",
+  "baseTheme": "obsidian-light",
+  "name": "Kertas",
+  "schemaVersion": 1,
+  "tokens": {
+    "accent": "#b57a1e",
+    "accentDim": "rgba(181,122,30,.2)",
+    "accentText": "#7a4f0e",
+    "bg": "#f6f1e7",
+    "blur": 0,
+    "border": "#ddd2bd",
+    "borderDash": "#a08c68",
+    "borderStrong": "#c2b294",
+    "chrome": "#efe7d8",
+    "dangerBg": "rgba(190,60,50,.12)",
+    "dangerBgHover": "rgba(190,60,50,.2)",
+    "dangerText": "#9c2b20",
+    "faint": "#6b5d45",
+    "focusRing": "#7a4f0e",
+    "hover": "#e7dcc8",
+    "muted": "#665a44",
+    "panel": "#fbf7ee",
+    "pressed": "#ddd0b8",
+    "radiusL": 14,
+    "radiusM": 10,
+    "radiusS": 6,
+    "radiusXl": 16,
+    "raised": "#f1e9da",
+    "text": "#2a2419",
+    "text2": "#453c2c"
+  }
+}
