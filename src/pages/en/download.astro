@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+
+const releases = 'https://github.com/aindranto/Sodium/releases';
+const latest = 'https://github.com/aindranto/Sodium/releases/latest';
+
+const files = [
+  {
+    nama: 'Setup (.exe)',
+    ukuran: '2.38',
+    satuan: 'MB',
+    rekomendasi: 'Recommended',
+    isi: 'The regular installer for most people. Double-click it, follow the steps, and Sodium is installed and ready. Later updates run from inside the app.',
+  },
+  {
+    nama: 'MSI (.msi)',
+    ukuran: '3.52',
+    satuan: 'MB',
+    rekomendasi: 'For admins / deployment',
+    isi: 'A Windows Installer package. Use it when you manage many computers or install through group policy at work.',
+  },
+  {
+    nama: 'Portable (.zip)',
+    ukuran: '3.24',
+    satuan: 'MB',
+    rekomendasi: 'No install',
+    isi: 'No installation: extract the zip and run Sodium directly. Handy on another computer or from a flash drive.',
+  },
+];
+---
+
+<Base
+  title="Download Sodium v0.22.0 for Windows"
+  description="Download Sodium v0.22.0 for Windows 10/11: Setup 2.38 MB, MSI 3.52 MB, Portable 3.24 MB. Free and open source (MIT)."
+  current="download"
+  lang="en"
+  altLangHref={`${base}download/`}
+  altLangLabel="Bahasa Indonesia"
+>
+  <section>
+    <div class="wrap">
+      <h1>Download Sodium</h1>
+      <p class="lead">Latest version: <strong>v0.22.0</strong> (Latest). For Windows 10 and Windows 11, 64-bit. Free, MIT licensed, no account required.</p>
+
+      <div class="badges">
+        <span class="badge">v0.22.0 · Latest</span>
+        <span class="badge">Windows 10 / 11</span>
+        <span class="badge">MIT licence</span>
+      </div>
+
+      <div class="grid grid-3">
+        {files.map((f) => (
+          <div class="card">
+            <span class="badge">{f.rekomendasi}</span>
+            <h3 style="margin-top:14px">{f.nama}</h3>
+            <p class="size">{f.ukuran} <small>{f.satuan}</small></p>
+            <p>{f.isi}</p>
+            <p><a class="btn btn-accent btn-sm" href={latest} target="_blank" rel="noopener">Download from GitHub Releases</a></p>
+          </div>
+        ))}
+      </div>
+
+      <div class="note">
+        <p><strong>Only download from the official source.</strong> Official Sodium files are only on GitHub Releases in the <a href={releases} target="_blank" rel="noopener">github.com/aindranto/Sodium</a> repository. Do not download Sodium from other sites: files from unofficial sources may have been changed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Install (Setup)</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Download the Setup file</h3>
+            <p style="color:var(--muted);margin:0">Click a Setup button above. You will go to GitHub Releases: pick the Setup v0.22.0 file (2.38 MB).</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Run the installer</h3>
+            <p style="color:var(--muted);margin:0">Double-click the downloaded file and follow the install steps to the end. If Windows shows a SmartScreen warning, choose "More info", then "Run anyway". This app is open source and does not use a paid certificate yet.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div>
+            <h3>Add your first service</h3>
+            <p style="color:var(--muted);margin:0">Open Sodium. WhatsApp is there as the first service. Add more from the catalogue (31+ services) or any custom URL, then set the Keep awake limit to suit your computer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>System requirements</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Operating system</h3>
+          <p>Windows 10 or Windows 11 (64-bit). Sodium uses the WebView2 that ships with Windows, which is usually already present on Windows 10/11.</p>
+        </div>
+        <div class="card">
+          <h3>Later updates</h3>
+          <p>No manual download needed again. Sodium checks for and installs updates itself, and every earlier version stays available on <a href={releases} target="_blank" rel="noopener">GitHub Releases</a>.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>Looking for a Beta version?</strong> The Beta AI line was frozen on 5 December 2026 and no Beta version is available. The standard v0.22.0 on this page is the only Sodium version available. Details are on the <a href={`${base}beta/`}>Beta page (Indonesian)</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
