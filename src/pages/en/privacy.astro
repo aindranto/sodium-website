@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+---
+<Base
+  title="Sodium Privacy: Local Data, No Server, No Telemetry"
+  description="The Sodium privacy policy: data and Settings stored locally on the user device, no Sodium account, no Sodium server or telemetry, and no trackers in the app."
+  current="privasi"
+  lang="en"
+  altLangHref={`${base}privasi/`}
+  altLangLabel="Bahasa Indonesia"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${base}en/`}>Home</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Privacy</span>
+      </nav>
+      <h1>Privacy</h1>
+      <p class="lead">In short: Sodium collects nothing. This page explains why we can say that.</p>
+
+      <div class="article" style="max-width:760px">
+        <h2>Data stored on your own device</h2>
+        <p>All Sodium data and Settings (your Services list, groups, configuration, and service login sessions) are stored <strong>locally in the %APPDATA% folder on your device</strong>. Nothing is uploaded to us.</p>
+
+        <h2>No account, no server, no telemetry</h2>
+        <ul class="feat">
+          <li><strong>No Sodium account</strong>: the app asks for no registration at all.</li>
+          <li><strong>No Sodium server</strong>: there is no server of ours receiving your usage data.</li>
+          <li><strong>No telemetry and no trackers</strong>: the app sends no usage statistics and loads no third-party tracking tools.</li>
+          <li><strong>Open code</strong>: Sodium is open source under the MIT licence, so the claims on this page can be checked by anyone on <a href="https://github.com/aindranto/Sodium" target="_blank" rel="noopener">GitHub</a>.</li>
+        </ul>
+
+        <h2>Cookies and logins belong to each service</h2>
+        <p>A service you open in Sodium is the original site. Cookies, login sessions, and data you send to that service run directly between your device and that site, and are governed by <strong>that service privacy policy</strong>, not this page. Your password is typed straight into the service site; Sodium does not see it and does not store it.</p>
+
+        <h2>Configuration export and import</h2>
+        <p>Configuration export and import produce a <strong>local file that you manage entirely yourself</strong>. Sodium sends that file nowhere. Treat an export file as personal data: <strong>do not share a configuration export file with anyone</strong>, and keep it somewhere safe.</p>
+
+        <h2>This website</h2>
+        <p>The Sodium website is a static site. None of its pages has a form collecting visitor data.</p>
+
+        <div class="note">
+          <p>A privacy question not answered here? Raise it through <a href="https://github.com/aindranto/Sodium/issues" target="_blank" rel="noopener">GitHub Issues</a>. The general principles of using Sodium are also on the <a href={`${base}en/help/`}>Help page</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

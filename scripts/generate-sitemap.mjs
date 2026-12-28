@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const src = fs.readFileSync('src/lib/routes.ts', 'utf8');
+const pairs = [...src.matchAll(/\['([^']*)', '([^']*)'\]/g)].map(m => [m[1], m[2]]);
+if (!pairs.length) throw new Error('route pairs kosong');
+const origin = 'https://aindranto.github.io/sodium-website/';
+const esc = s => s.replaceAll('&', '&amp;');
+const urls = pairs.flatMap(([id, en]) => [[id, id, en], [en, id, en]]);
+const body = urls.map(([path, id, en]) => `  <url><loc>${esc(origin + path)}</loc><xhtml:link rel="alternate" hreflang="id" href="${esc(origin + id)}"/><xhtml:link rel="alternate" hreflang="en" href="${esc(origin + en)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${esc(origin + id)}"/></url>`).join('\n');
+fs.writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`);
+console.log(`sitemap ${urls.length} URL`);

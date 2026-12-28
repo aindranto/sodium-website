@@ -1,0 +1,79 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { base } from '../../../lib/site';
+const gh = 'https://github.com/aindranto/Sodium';
+---
+<Base
+  title="Sodium Security & System: PIN Lock, Downloads Panel, YouTube Script, Updates"
+  description="A 4–6 digit PIN lock encrypted with DPAPI plus Windows Hello, the Downloads panel, a YouTube script, and self-updates in Sodium."
+  current="features"
+  lang="en"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${base}en/`}>Home</a>
+        <span class="sep">/</span>
+        <a href={`${base}en/features/`}>Features</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Security &amp; System</span>
+      </nav>
+      <h1>Security &amp; System</h1>
+      <p class="lead">Sodium holds many of your important accounts, so it comes with a real app lock, plus system tools for Downloads, the YouTube script, and updates.</p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2" /></svg></span>
+          <h3>PIN lock + Windows Hello</h3>
+          <p>Lock Sodium with a 4–6 digit PIN. The PIN is stored encrypted with DPAPI (the built-in Windows encryption tied to your user account), never as plain text. Where your device supports it, unlocking can use Windows Hello: fingerprint or face. Lock at once at any time with <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> or the padlock button in the sidebar, and choose when the lock turns on: when the app is reopened or after a period of inactivity. The settings live in the Security section of the Settings panel.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg></span>
+          <h3>Downloads panel</h3>
+          <p>Files you download from any service collect in Sodium's Downloads panel: watch the progress, pause or cancel, then open the file or its folder straight from the panel, with no hunting through different windows.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M5.5 5.5l13 13" /></svg></span>
+          <h3>YouTube script</h3>
+          <p>Sodium includes a script for YouTube. It is not a general ad blocker: there is no DNS filtering and no adblock engine in Sodium, so other Services load exactly as their sites serve them.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 4v5h-5" /></svg></span>
+          <h3>Self-updates</h3>
+          <p>Sodium checks for new versions and installs updates by itself from inside the app. You do not need to remember to check the download page for every release, and every release stays documented on <a href={`${gh}/releases`} target="_blank" rel="noopener">GitHub Releases</a> and the <a href={`${base}en/releases/`}>releases page</a>.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>No account, no Sodium server.</strong> Sodium requires no account and runs no sync server: your service data stays on your own device. Together with the PIN lock + Windows Hello, control of your accounts stays fully in your hands.</p>
+      </div>
+
+      <div class="note">
+        <p><strong>Flat Obsidian, honest themes.</strong> The interface is flat Obsidian Dark and Obsidian Light, with no Graphite, Glass, blur, or floating panels. Custom themes keep their colours, accent, and stickers on the same flat geometry. The in-app theme gallery is not out yet; themes are on the <a href={`${base}en/themes/`}>themes page</a> for now. Windows is the focus; macOS and Linux are parked.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Learn more in the Guide</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>PIN lock &amp; Windows Hello</h3>
+          <p>The steps to turn on the app lock, create a PIN, and enable Windows Hello.</p>
+          <p><a href={`${base}en/guide/pin-lock-windows-hello/`}>Read the guide</a></p>
+        </div>
+        <div class="card">
+          <h3>The full shortcut list</h3>
+          <p>Including <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> to lock the app at once.</p>
+          <p><a href={`${base}en/guide/shortcuts/`}>Read the guide</a></p>
+        </div>
+      </div>
+      <div class="cta-final" style="margin-top:44px">
+        <h2>Safe without the fuss</h2>
+        <p>Download Sodium and lock all your Services behind one PIN.</p>
+        <p><a class="btn btn-accent" href={`${base}en/download/`}>Download for Windows</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Panduan from '../../../layouts/Panduan.astro';
+import { base } from '../../../lib/site';
+---
+<Panduan
+  title="Sodium PIN Lock & Windows Hello Guide"
+  description="How to set a 4-6 digit PIN in the Security section, lock Sodium with Alt+Shift+L, and unlock with your PIN or Windows Hello, secured with DPAPI."
+  heading="PIN Lock & Windows Hello"
+  lead="Lock the app so someone else holding your computer cannot open your signed-in services."
+  slug="pin-lock-windows-hello"
+  lang="en"
+>
+  <h2>Set your PIN</h2>
+  <ol>
+    <li>Open Settings (<kbd>Ctrl</kbd> + <kbd>,</kbd>) and go to the <strong>Security section</strong>.</li>
+    <li>Create a <strong>4-6 digit PIN</strong>. Remember this PIN well; there is no remote reset (see the note below).</li>
+    <li>If your computer supports Windows Hello, you can also enable unlocking with Windows Hello (fingerprint, face, or your Windows PIN) from the same section.</li>
+  </ol>
+
+  <h2>Lock and unlock</h2>
+  <ul>
+    <li>Press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> to <strong>lock Sodium immediately</strong>, handy when leaving your desk.</li>
+    <li>Click the lock button in the sidebar to lock with a single click.</li>
+    <li>To unlock, enter the PIN you set, or use Windows Hello if you enabled it.</li>
+    <li>While locked, your services stay hidden behind the lock screen.</li>
+  </ul>
+
+  <h2>When the lock applies</h2>
+  <p>In the Security section, choose when the lock applies: <strong>"When the app is opened again"</strong> (the default: the app is always locked when opened) or <strong>"After inactivity"</strong> (the app opens unlocked after a restart, until the idle limit you set is reached).</p>
+
+  <h2>How your PIN is stored</h2>
+  <p>Your PIN is not stored as plain text. Sodium secures it with <strong>DPAPI</strong>: Windows' built-in encryption facility, which binds the encrypted data to your Windows account on that computer. Your PIN is never sent anywhere; there is no Sodium server that receives it.</p>
+
+  <div class="note">
+    <p><strong>Forgot your PIN?</strong> Because there is no server and no Sodium account, there is no "forgot PIN" button and no remote reset. The way out is to reset the app's data locally, at the cost of losing your settings. The steps are in the Troubleshooting section of the <a href={`${base}en/help/`}>Help</a> page.</p>
+  </div>
+</Panduan>

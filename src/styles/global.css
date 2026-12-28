@@ -233,3 +233,5 @@ ul.feat li { padding: 10px 0 10px 30px; position: relative; border-bottom: 1px s
 ul.feat li:last-child { border-bottom: none; }
 ul.feat li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); }
 ul.feat li strong { color: var(--text); }
+
+.shot{margin:28px auto;max-width:980px}.shot img{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:14px}.shot figcaption{color:var(--muted);font-size:.9rem;text-align:center;margin-top:8px}

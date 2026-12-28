@@ -1,0 +1,35 @@
+---
+import Panduan from '../../../layouts/Panduan.astro';
+import { base } from '../../../lib/site';
+---
+<Panduan
+  title="Getting Started with Sodium: Download, Install, First Service"
+  description="Your first steps with Sodium: download it from GitHub Releases, install it on Windows (including the SmartScreen warning), and add your first service."
+  heading="Getting Started"
+  lead="From nothing to your first service showing in the sidebar, usually done within a few minutes."
+  slug="getting-started"
+  lang="en"
+>
+  <h2>1. Download</h2>
+  <p>Open the <a href={`${base}en/download/`}>Download</a> page and pick the file that fits. For regular use, choose <strong>Setup</strong> (2.63 MB in v0.25.0). The official files are only available on that page and on <a href="https://github.com/aindranto/Sodium/releases" target="_blank" rel="noopener">GitHub Releases for aindranto/Sodium</a>. Do not download Sodium from other sites.</p>
+
+  <h2>2. Install</h2>
+  <ol>
+    <li>Run the Setup file you downloaded, then follow the install steps to the end.</li>
+    <li>If Windows shows a <strong>SmartScreen</strong> warning ("Windows protected your PC"), that is normal for an open-source app that does not use a paid certificate. Click <strong>More info</strong>, then <strong>Run anyway</strong> to continue, as long as the file came from the official GitHub Releases above.</li>
+    <li>Once installed, Sodium can be opened from the Start Menu like any other Windows app.</li>
+  </ol>
+
+  <h2>3. First open</h2>
+  <p>When you open it for the first time, Sodium is ready to use right away, <strong>with no Sodium account to create and no sign-in to us</strong>. You will find <strong>WhatsApp as the starting service</strong> in the sidebar, ready for you to sign in with your own WhatsApp account. The interface uses the flat Obsidian look, in Light or Dark.</p>
+  <p>While services start, their status moves through <strong>Waiting</strong> and <strong>Loading</strong> until they are <strong>Ready</strong>. If a service shows <strong>Failed</strong>, click it to try opening it again.</p>
+
+  <h2>4. Sign in inside the service</h2>
+  <p>Click a service in the sidebar, then sign in as usual on that service's own website, exactly as you would in a browser. Your sign-in session is stored on your device, so you do not need to sign in again every time you open Sodium.</p>
+  <div class="note">
+    <p>Sodium never sees or stores your password. Sign-in happens directly between you and the service's website inside its web view (WebView2).</p>
+  </div>
+
+  <h2>5. Add your next services</h2>
+  <p>Once your first service is set up, continue to the <a href={`${base}en/guide/custom-services-multi-account/`}>Custom Services &amp; Multi-account</a> guide to add more services from the 31+ catalogue or from a custom URL, including duplicating one service for two different accounts.</p>
+</Panduan>

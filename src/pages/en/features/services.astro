@@ -1,0 +1,89 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { base } from '../../../lib/site';
+---
+<Base
+  title="Sodium Services: Catalogue, Multiple Accounts, Running Limit + LRU"
+  description="31+ catalogue Services plus unlimited custom URLs, multiple accounts, groups & pins, and the running limit with LRU eviction so RAM stays under control."
+  current="features"
+  lang="en"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${base}en/`}>Home</a>
+        <span class="sep">/</span>
+        <a href={`${base}en/features/`}>Features</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Services</span>
+      </nav>
+      <h1>Services</h1>
+      <p class="lead">The heart of Sodium: all your web apps live in one sidebar. Add them from the catalogue, or paste any URL, with no limit on the number.</p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Catalogue of 31+ Services + custom URLs</h3>
+          <p>Sodium ships 31+ ready-to-use Services in its catalogue, with WhatsApp installed as the first service. A service that is not in the catalogue can still be added as a custom service from its URL, with no limit on how many Services you add.</p>
+        </div>
+        <div class="card">
+          <h3>Multiple accounts</h3>
+          <p>The same service can be added more than once, each with its own login session. Handy for keeping work and personal accounts of the same service apart without logging in and out. A duplicate is inserted right below its source service, so groups stay together.</p>
+        </div>
+        <div class="card">
+          <h3>Groups &amp; pins</h3>
+          <p>Arrange Services into groups so the sidebar stays tidy as you add more; groups show as clear separators in the sidebar. Group names can be renamed and a whole group can be moved with the buttons in the group header; names always show in full capitals, capitalised as you type. Your most important Services can be pinned: a pin also means that service is exempt from automatic sleep (see the running limit below), and it is marked with a yellow dot in the sidebar.</p>
+        </div>
+        <div class="card">
+          <h3>Editable icons</h3>
+          <p>Service icon colours can be changed with a hue slider so each service is easy to spot at a glance, with no emoji, in line with Sodium's clean interface.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Running limit + LRU: the key to Sodium's lightness</h2>
+      <p class="lead">Every awake service uses RAM. Sodium lets you set exactly how many Services may stay awake at once: <strong>1, 2, 3, 5, or unlimited</strong> (the default is 1).</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>How LRU works</h3>
+          <p>LRU stands for <em>Least Recently Used</em>. When the number of awake Services reaches the limit you set and you open a new service, Sodium puts the least recently opened service to sleep: its view is closed so its RAM is freed. Pinned Services are never put to sleep. Waking a sleeping service is just a click.</p>
+        </div>
+        <div class="card">
+          <h3>Honest about the limit</h3>
+          <p>Sodium reads unread badges from the service page title, so a badge is only accurate while that service is awake. A sleeping service does not update its badge until you open it again. That is a deliberate trade-off of the RAM-saving design, and you pick the middle ground yourself with the running limit.</p>
+        </div>
+      </div>
+      <div class="note">
+        <p>With the running limit, Sodium's measured use is <strong>±860 MB</strong> for WhatsApp and Google AI Studio awake together, against <strong>1,022.6 MB</strong> for Ferdium in the same use. Details are on the <a href={`${base}en/compare/`}>comparison page</a>.</p>
+      </div>
+      <div class="note">
+        <p><strong>A responsive shell, clear status.</strong> In v0.25.0 the window shell opens first and stays responsive while Services load. Each service shows its status (Waiting, Loading, Ready, or Failed), so a slow service never makes the whole app look frozen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Learn more in the Guide</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Add custom Services &amp; multiple accounts</h3>
+          <p>The steps for adding a service from the catalogue, from a custom URL, and duplicating a service for a second account.</p>
+          <p><a href={`${base}en/guide/custom-services-multi-account/`}>Read the guide</a></p>
+        </div>
+        <div class="card">
+          <h3>Groups, pins, and Running limit</h3>
+          <p>How to arrange groups, pin important Services, and pick the running limit that suits your computer.</p>
+          <p><a href={`${base}en/guide/groups-pins-running-limit/`}>Read the guide</a></p>
+        </div>
+      </div>
+      <div class="cta-final" style="margin-top:44px">
+        <h2>Add your first service</h2>
+        <p>Download Sodium and arrange your own sidebar in minutes.</p>
+        <p><a class="btn btn-accent" href={`${base}en/download/`}>Download for Windows</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

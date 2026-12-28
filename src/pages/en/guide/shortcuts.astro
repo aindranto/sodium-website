@@ -1,0 +1,37 @@
+---
+import Panduan from '../../../layouts/Panduan.astro';
+---
+<Panduan
+  title="Sodium Shortcuts: The Documented Global Shortcuts"
+  description="The documented Sodium global shortcuts: Alt+Space for the Command Palette, Ctrl+, for Settings, and Alt+Shift+L to lock the app."
+  heading="Shortcuts"
+  lead="Sodium's three official global shortcuts: these are the only ones you need to memorise."
+  slug="shortcuts"
+  lang="en"
+>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead>
+        <tr><th>Shortcut</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><kbd>Alt</kbd> + <kbd>Space</kbd></td>
+          <td>Opens the <strong>Command Palette</strong>: jump to a service or run an action by typing.</td>
+        </tr>
+        <tr>
+          <td><kbd>Ctrl</kbd> + <kbd>,</kbd></td>
+          <td>Opens the unified <strong>Settings</strong> panel.</td>
+        </tr>
+        <tr>
+          <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd></td>
+          <td><strong>Locks the app</strong> (requires a PIN already set in the Security section).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top:22px">
+    <p>This list only covers Sodium's documented global shortcuts. Shortcuts inside a service (for example, shortcuts inside WhatsApp Web or Gmail) follow that service's own site and are not controlled by Sodium.</p>
+  </div>
+</Panduan>

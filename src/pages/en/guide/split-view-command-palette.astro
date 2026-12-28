@@ -1,0 +1,32 @@
+---
+import Panduan from '../../../layouts/Panduan.astro';
+import { base } from '../../../lib/site';
+---
+<Panduan
+  title="Sodium Split view & Command Palette Guide"
+  description="How to use Split view for two services side by side and the Command Palette (Alt+Space) to jump between services and actions without the mouse."
+  heading="Split view & Command Palette"
+  lead="Two features for working faster: seeing two services at once, and moving anywhere with the keyboard."
+  slug="split-view-command-palette"
+  lang="en"
+>
+  <h2>Split view: two services side by side</h2>
+  <p>Split view shows <strong>two services in one window, next to each other</strong>: for example, reading messages on one side while opening notes or your shop on the other, without clicking back and forth. The second service is the <strong>companion</strong> to the main one.</p>
+  <ol>
+    <li>Open the first service you want to show.</li>
+    <li>Turn on Split view, then pick the companion service for the other side.</li>
+    <li>Both services stay awake and can be used together; turn Split view off to return to a single service.</li>
+  </ol>
+  <p>Remember that two services on screen means two services awake: count that against the <a href={`${base}en/guide/groups-pins-running-limit/`}>running limit</a> you have set.</p>
+
+  <h2>Command Palette: jump anywhere</h2>
+  <p>The Command Palette is a quick command window for switching services and running actions without touching the mouse.</p>
+  <ol>
+    <li>Press <kbd>Alt</kbd> + <kbd>Space</kbd> from anywhere in Sodium.</li>
+    <li>Type the name of the service or action you are looking for; the results filter as you type.</li>
+    <li>Press <kbd>Enter</kbd> to jump to the service or run the selected action.</li>
+  </ol>
+  <div class="note">
+    <p>The more services you have, the more useful the Command Palette feels: the sidebar may be long, but your target service is always two or three keystrokes away. The other global shortcuts are listed in the <a href={`${base}en/guide/shortcuts/`}>Shortcuts guide</a>.</p>
+  </div>
+</Panduan>

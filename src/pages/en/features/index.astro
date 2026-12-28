@@ -1,0 +1,104 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { base } from '../../../lib/site';
+
+const groups = [
+  {
+    href: 'services/',
+    wide: true,
+    title: 'Services',
+    path: 'M4 6h16M4 12h16M4 18h10',
+    body: '31+ Services from the catalogue, custom Services from any URL with no limit, multiple accounts, groups & pins, and the running limit + LRU to control how many Services run at once.',
+    points: ['Catalogue of 31+ Services + custom URLs', 'Multiple accounts for the same service', 'Service groups & pins', 'Running limit 1/2/3/5/∞ + LRU', 'Park inactive Services', 'Status per service: Waiting, Loading, Ready, Failed'],
+  },
+  {
+    href: 'productivity/',
+    title: 'Productivity',
+    path: 'M4 5h16v14H4zM12 5v14',
+    body: 'Split view for two Services side by side, the Command Palette (Alt+Space) for jumping without the mouse, and the unified Settings panel (Ctrl+,) as one home for every setting.',
+    points: ['Split view with a companion service', 'Split view stays after minimising from the taskbar', 'Command Palette Alt+Space', 'Unified Settings panel Ctrl+,', 'Back/forward + copy address', 'Filter the Services list in Settings'],
+  },
+  {
+    href: 'focus/',
+    title: 'Focus & Notifications',
+    path: 'M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0',
+    body: 'The Notifications panel sums up everything that comes in, Silent mode hushes interruptions in one click, Quiet hours guard your focus time, and unread badges tell you there is a new message.',
+    points: ['Notifications panel', 'Pin the Notifications list', 'Silent mode + Quiet hours', 'Unread badge per service'],
+  },
+  {
+    href: 'security/',
+    title: 'Security & System',
+    path: 'M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2',
+    body: 'PIN lock + Windows Hello to keep the app private, the Downloads panel for your files, a YouTube script, and self-updates with no manual download.',
+    points: ['PIN lock, 4–6 digits + Windows Hello', 'Downloads panel', 'YouTube script, not a general ad blocker', 'Self-updates', 'Service crash recovery'],
+  },
+];
+
+const everything = [
+  'Catalogue of 31+ Services', 'Unlimited custom URL Services', 'Multiple accounts',
+  'Service groups', 'Pin important Services', 'Running limit 1/2/3/5/∞',
+  'Automatic LRU eviction', 'Editable service icons (hue slider)', 'Split view',
+  'Command Palette (Alt+Space)', 'Unified Settings panel (Ctrl+,)', 'Notifications panel',
+  'Silent mode', 'Quiet hours', 'Unread badges',
+  'PIN lock + Windows Hello', 'Downloads panel', 'YouTube script',
+  'Self-updates', 'No emoji in the app interface',
+  'Filter the Services list in Settings', 'Back/forward buttons + copy address',
+  'Automatic service crash recovery', 'Pin the Notifications list',
+  'Park inactive Services', 'Shell ready first, status Waiting / Loading / Ready / Failed',
+  'Flat Obsidian Dark & Light', 'Custom themes: colours, accent, stickers, flat geometry',
+];
+---
+<Base
+  title="Sodium Features: Services, Productivity, Focus, Security"
+  description="All Sodium features in four groups: Services, Productivity, Focus & Notifications, and Security & System. Free, with nothing locked away."
+  current="features"
+  lang="en"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${base}en/`}>Home</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Features</span>
+      </nav>
+      <h1>Sodium Features</h1>
+      <p class="lead">Every feature below is fully available in the standard version, free, with no account required, and nothing locked behind a paid plan. Sodium v0.25.0 focuses on Windows; macOS and Linux are parked for now.</p>
+
+      <div class="grid grid-2">
+        {groups.map((g) => (
+          <div class:list={['card', { 'card-wide': g.wide }]}>
+            <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={g.path} /></svg></span>
+            <h3>{g.title}</h3>
+            <p>{g.body}</p>
+            <ul class="feat">
+              {g.points.map((p) => <li>{p}</li>)}
+            </ul>
+            <p style="margin-top:14px"><a href={`${base}en/features/${g.href}`}>See the {g.title} group</a></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Every feature, at a glance</h2>
+      <div class="card">
+        <div class="badges" style="margin:0">
+          {everything.map((s) => <span class="badge">{s}</span>)}
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Looking for an AI panel, a general ad blocker, or fancy glass?</strong> They are left out on purpose. The standard version stays clean and light, with no AI. Sodium has a YouTube script, but no DNS or adblock engine, and the look is flat Obsidian Dark and Light, with no Graphite, Glass, blur, or floating panels. Custom themes keep their colours, accent, and stickers on that flat geometry; the in-app theme gallery is not out yet, so themes are on the <a href={`${base}en/themes/`}>themes page</a> for now.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cta-final">
+      <h2>Try all of this yourself</h2>
+      <p>Download Sodium v0.25.0 for Windows: Setup is only 2.63 MB. The <a href={`${base}en/guide/`}>guide</a> walks you through the first steps.</p>
+      <p><a class="btn btn-accent" href={`${base}en/download/`}>Download for Windows</a></p>
+    </div>
+  </section>
+</Base>

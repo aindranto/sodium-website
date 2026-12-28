@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+
+const ghIssues = 'https://github.com/aindranto/Sodium/issues';
+
+const faq = [
+  {
+    q: 'Is Sodium free?',
+    a: 'Yes, completely free and open source under the MIT licence. There is no paid tier, no locked feature, and no advertising from Sodium.',
+  },
+  {
+    q: 'Which platforms can Sodium run on?',
+    a: 'Sodium is currently for Windows 10 and Windows 11 only, and Windows is the focus platform. There is no macOS or Linux version, and our Compare page says so openly as a limitation.',
+  },
+  {
+    q: 'Do I need a Sodium account?',
+    a: 'No. Sodium works right after install, with no account and no login to us. The only logins are to your own Services (for example WhatsApp) inside the app.',
+  },
+  {
+    q: 'Where do I download Sodium safely?',
+    a: 'Only from the Download page on this website and the official GitHub Releases of aindranto/Sodium. Do not download from other sites: files from unofficial sources may have been changed.',
+  },
+  {
+    q: 'What is the difference between Setup, MSI, and Portable?',
+    a: 'Setup (2.63 MB) is the regular installer recommended for most people. MSI (3.85 MB) is a Windows Installer package, suited to managed or admin installs. Portable is a zip that follows on the release page, check that page for availability and final size; it runs without installing, but its data and Settings still live in the %APPDATA% folder on that computer, so it is not fully portable with its data carried along.',
+  },
+  {
+    q: 'Is my data sent to a Sodium server?',
+    a: 'No, because there is no Sodium server. Your data, Settings, and login sessions are stored locally on your device. A service you open in Sodium is still the original site; its traffic runs directly between your device and that site, the same as in a browser.',
+  },
+  {
+    q: 'Does Sodium block ads?',
+    a: 'Only in one narrow place: Sodium has a YouTube script. It is not a general ad blocker, and there is no DNS adblock. Other Services show whatever the original site shows.',
+  },
+  {
+    q: 'Where do I get more themes?',
+    a: 'Sodium ships flat Obsidian Dark and Obsidian Light, and custom themes keep their colours on that flat geometry. An in-app theme gallery has not been published yet; the Themes page on this website provides the custom Obsidian theme files to download and import in Settings.',
+  },
+];
+---
+<Base
+  title="Sodium Help: FAQ and Troubleshooting"
+  description="Frequently asked questions about Sodium and common fixes: SmartScreen, Notifications not appearing, inaccurate badges, and a forgotten PIN."
+  current="bantuan"
+  lang="en"
+  altLangHref={`${base}bantuan/`}
+  altLangLabel="Bahasa Indonesia"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${base}en/`}>Home</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Help</span>
+      </nav>
+      <h1>Help</h1>
+      <p class="lead">Frequently asked questions and fixes for the most common problems. Cannot find your answer? Report it through GitHub Issues; the button is below.</p>
+
+      <h2 style="margin-top:36px">Common questions</h2>
+      {faq.map((f) => (
+        <details class="faq">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+
+      <h2 style="margin-top:44px">Troubleshooting</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Windows SmartScreen blocks the install</h3>
+          <p>Sodium is an open source app without a paid certificate, so Windows may show a SmartScreen warning on first install. Make sure the file came from the official GitHub Releases, click <strong>More info</strong>, then <strong>Run anyway</strong>. The full steps are in the <a href={`${base}en/guide/getting-started/`}>Getting Started guide</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Notifications do not appear</h3>
+          <p>Check in order: (1) the service site notification permission is granted inside Sodium, (2) the service is alive, because a service asleep under the running limit sends no Notifications, so pin a service that must always be active, (3) Windows notifications for Sodium are not turned off and Silent or Quiet Schedule is not active. The full explanation is in the <a href={`${base}en/guide/silent-mode-notifications/`}>Silent and Notifications guide</a>. Recorded Notifications also collect in the Notifications panel on the right rail, next to Downloads.</p>
+        </div>
+        <div class="card">
+          <h3>The unread badge looks inaccurate</h3>
+          <p>The badge is read from the service page title, so it is only current while that service is alive. With many Services and a small running limit, a sleeping service shows an old badge until it is opened again. The fix: raise the running limit, or pin the Services whose badges matter most. See the <a href={`${base}en/guide/groups-pins-running-limit/`}>Groups, Pins and Running Limit guide</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Forgotten app lock PIN</h3>
+          <p>Plainly: Sodium has no server and no account, so there is <strong>no remote PIN reset</strong> and we cannot unlock it for you. The way out is a local reset of the app data, at the cost of your Settings and Services configuration, which then need setting up again. To get the local reset steps right and safe, contact us through GitHub Issues for guidance; do not delete folders without guidance.</p>
+        </div>
+      </div>
+
+      <div class="cta-final" style="margin-top:44px">
+        <h2>Still need help?</h2>
+        <p>Report a bug or ask a question through GitHub Issues. Include your Sodium version, your Windows version, and the steps that trigger the problem.</p>
+        <p><a class="btn btn-accent" href={ghIssues} target="_blank" rel="noopener">Report a Bug on GitHub Issues</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,64 @@
+---
+import Panduan from '../../../layouts/Panduan.astro';
+import { base } from '../../../lib/site';
+
+const guides = [
+  {
+    slug: 'getting-started',
+    title: 'Getting Started',
+    body: 'Download and install Sodium on Windows (including getting past the SmartScreen warning), open it for the first time, and add your first service.',
+  },
+  {
+    slug: 'custom-services-multi-account',
+    title: 'Custom Services & Multi-account',
+    body: 'Add services from the 31+ catalogue, create a custom service from any URL, duplicate a service for a second account, and edit service icons.',
+  },
+  {
+    slug: 'groups-pins-running-limit',
+    title: 'Groups, Pins & Running Limit',
+    body: 'Organise services into groups, pin the important ones, and set how many services may run at the same time so RAM use stays low.',
+  },
+  {
+    slug: 'split-view-command-palette',
+    title: 'Split view & Command Palette',
+    body: 'Show two services side by side, with a companion service next to the main one, and jump between services or actions quickly with the Command Palette (Alt+Space).',
+  },
+  {
+    slug: 'silent-mode-notifications',
+    title: 'Silent Mode & Notifications',
+    body: 'Use the Notifications panel, turn on Silent mode, set Quiet Hours, and understand how notifications are passed through to Windows.',
+  },
+  {
+    slug: 'pin-lock-windows-hello',
+    title: 'PIN Lock & Windows Hello',
+    body: 'Set a 4-6 digit PIN, lock the app with Alt+Shift+L, and unlock with your PIN or Windows Hello.',
+  },
+  {
+    slug: 'shortcuts',
+    title: 'Shortcuts',
+    body: 'The documented Sodium global shortcuts: Command Palette, Settings, and Lock App.',
+  },
+];
+---
+<Panduan
+  title="Sodium Guide: How to Use Sodium from the Start"
+  description="Step-by-step guides to using Sodium: getting started, custom services and multi-account, groups and the running limit, Split view, notifications, PIN lock, and shortcuts."
+  heading="Guide"
+  lead="Seven short, practical guides for Sodium on Windows: from installing it to locking the app. Follow them in order if this is your first time using Sodium, or jump straight to the topic you need."
+  slug=""
+  lang="en"
+>
+  <div class="grid grid-2">
+    {guides.map((g, i) => (
+      <div class="card">
+        <h3>{i + 1}. {g.title}</h3>
+        <p>{g.body}</p>
+        <p><a href={`${base}en/guide/${g.slug}/`}>Read the guide</a></p>
+      </div>
+    ))}
+  </div>
+
+  <div class="note">
+    <p><strong>Still stuck?</strong> Check the <a href={`${base}en/help/`}>Help</a> page for FAQs and troubleshooting, or report your problem through <a href="https://github.com/aindranto/Sodium/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+  </div>
+</Panduan>

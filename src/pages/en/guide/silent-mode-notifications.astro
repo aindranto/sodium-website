@@ -1,0 +1,33 @@
+---
+import Panduan from '../../../layouts/Panduan.astro';
+import { base } from '../../../lib/site';
+---
+<Panduan
+  title="Sodium Silent Mode & Notifications Guide"
+  description="How to use the Notifications panel, Silent mode, and Quiet Hours, and how Sodium passes each service's web notifications through as Windows toasts."
+  heading="Silent Mode & Notifications"
+  lead="All of your services' notifications gathered in one panel, and able to be silenced completely when you need to focus."
+  slug="silent-mode-notifications"
+  lang="en"
+>
+  <h2>How notifications work in Sodium</h2>
+  <p>Each service in Sodium is the real website shown inside the app. That service's web notifications are <strong>passed through by Sodium as Windows toasts</strong> (the pop-up notifications). This is WebView2's built-in behaviour, which Sodium passes on, not a separate notification system built by Sodium.</p>
+  <ul>
+    <li>For a toast to appear, the service needs <strong>notification permission</strong>: approve the permission request from the service's site when it first appears, just as you would in a browser.</li>
+    <li>Toasts only come from services that are <strong>currently awake</strong>. A service sleeping because of the running limit does not send notifications until it is woken.</li>
+    <li>Windows notification settings (including Windows Focus / Do Not Disturb) still apply on top of this.</li>
+  </ul>
+
+  <h2>Notifications panel</h2>
+  <p>The Notifications panel collects the notifications coming in from your services in one place, so you can check them all without opening each service one by one. Open the panel from the Notifications icon in the Sodium interface, in the side rail alongside Downloads, Silent, Split view, and Settings.</p>
+
+  <h2>Silent mode</h2>
+  <p><strong>Silent</strong> mode mutes notifications from all services at once in a single click: for meetings, presentations, or focus sessions. While Silent mode is on, notifications will not disturb you; turn the mode off again to receive notifications as usual.</p>
+
+  <h2>Quiet Hours</h2>
+  <p><strong>Quiet Hours</strong> is Silent mode running automatically to a schedule you set: for example, silent every night or during your daily focus hours. Set the start and end times in Settings (<kbd>Ctrl</kbd> + <kbd>,</kbd>), and Sodium will mute and unmute itself to that schedule.</p>
+
+  <div class="note">
+    <p><strong>Notifications not appearing?</strong> Check three things: the service site's notification permission has been granted, the service is awake (or pinned), and Windows notifications for Sodium are not turned off. The full steps are on the <a href={`${base}en/help/`}>Help</a> page.</p>
+  </div>
+</Panduan>

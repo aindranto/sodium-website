@@ -1,0 +1,49 @@
+---
+import Panduan from '../../../layouts/Panduan.astro';
+---
+<Panduan
+  title="Sodium Groups, Pins & Running Limit Guide"
+  description="How to create service groups, pin important services so they are exempt from automatic sleeping, and set the running limit with LRU behaviour."
+  heading="Groups, Pins & Running Limit"
+  lead="Three tools to keep the sidebar tidy and RAM use low, even once you have a dozen or more services."
+  slug="groups-pins-running-limit"
+  lang="en"
+>
+  <h2>Create a group</h2>
+  <p>Groups divide the sidebar into sections (for example "WORK", "PERSONAL", and "SHOP") so services are easy to find and do not get mixed together.</p>
+  <ol>
+    <li>Create a new group from service management in Settings (<kbd>Ctrl</kbd> + <kbd>,</kbd>) &rarr; the Services section.</li>
+    <li>Name the group, then put services of the same kind into it.</li>
+    <li>The group appears as a clear divider in the sidebar; reorder groups at any time from the same place.</li>
+  </ol>
+
+  <h2>Rename and move a group</h2>
+  <p>A group's name can be changed at any time, and a group can be moved up or down as one block together with all of its services.</p>
+  <ol>
+    <li>Click the pencil button in the group header to rename it, or right-click the header and choose "Rename". Names always show in full capitals, with letters capitalised as you type ("work" becomes "WORK"); older group names turn capital when the app opens.</li>
+    <li>Click the up or down arrow button in the group header to move the whole group as one block, or use the same right-click menu.</li>
+  </ol>
+
+  <h2>Pin important services</h2>
+  <p>A pinned service is marked with a <strong>yellow dot</strong> in the sidebar. A pin does two things:</p>
+  <ul>
+    <li>It marks your most important services so they are easy to recognise.</li>
+    <li>It is <strong>exempt from automatic sleeping</strong>: a pinned service is never put to sleep by the running limit (see below), so it is always ready and its badge is always up to date.</li>
+  </ul>
+  <p>You can pin and unpin a service from that service's own settings.</p>
+
+  <h2>Set the running limit</h2>
+  <p>The <strong>running limit</strong> is the maximum number of services allowed to be awake (with their pages loaded) at the same time. The choices are <strong>1, 2, 3, 5, or unlimited (&infin;)</strong>, with a default of <strong>1</strong>, which uses the least RAM.</p>
+  <ol>
+    <li>Open Settings (<kbd>Ctrl</kbd> + <kbd>,</kbd>).</li>
+    <li>Find the running limit setting, then pick the number that suits your computer.</li>
+    <li>A smaller number uses less RAM; a larger number keeps more services instantly ready when clicked. A service that is starting shows Waiting or Loading, then Ready; Failed means it could not be opened.</li>
+  </ol>
+
+  <h2>How LRU works</h2>
+  <p>When the limit is reached and you open a new service, Sodium puts to sleep the service that has gone <strong>unused the longest</strong>: that is LRU (<em>Least Recently Used</em>). A sleeping service's view is closed so its RAM is freed; just click the service to wake it again. Pinned services are exempt from this process.</p>
+
+  <div class="note">
+    <p><strong>About badges:</strong> the unread badge is read from the service page's title, so the badge is accurate only while that service is awake. A sleeping service does not update its badge until it is opened again. If a service's badge must always be up to date, pin that service.</p>
+  </div>
+</Panduan>

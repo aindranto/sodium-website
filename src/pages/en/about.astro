@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+
+const gh = 'https://github.com/aindranto/Sodium';
+---
+
+<Base
+  title="About Sodium: Built clean-room with Tauri because Ferdium felt heavy"
+  description="The Sodium story: rewritten from zero with Tauri 2 + Rust, MIT licensed, made by Agung Indra Oktoverianto. A successor to the Franz and Ferdium idea, not a fork."
+  current="tentang"
+  lang="en"
+  altLangHref={`${base}tentang/`}
+  altLangLabel="Bahasa Indonesia"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${base}en/`}>Home</a>
+        <span class="sep">/</span>
+        <span aria-current="page">About</span>
+      </nav>
+
+      <h1>About Sodium</h1>
+      <p class="lead">Sodium came from a simple complaint: the existing apps that gather web apps into one window felt too heavy for daily work.</p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Why it was made</h3>
+          <p>Ferdium, a popular app of the same kind, used a measured 1,022.6 MB of RAM with only WhatsApp and Google AI Studio alive at the same time. The cause is structural: it is built on Electron, which in effect bundles a whole browser into the app. Sodium answers at the foundation: Electron replaced with Tauri.</p>
+        </div>
+        <div class="card">
+          <h3>Clean-room, not a fork</h3>
+          <p>Sodium was written from zero (clean-room) with Tauri 2, Rust, and the WebView2 already built into Windows. There is no Ferdium or Franz code in it. The result is measurable: about 860 MB of RAM in the same use, and a Setup installer of just 2.63 MB.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>Field test, 12 December 2026.</strong> Sodium v0.18.1 was tested on an Intel Core i5-8300H PC with 15.9 GB RAM and NVIDIA GTX 1050 Ti 4 GB plus Intel UHD 630 graphics. Six active profiles together recorded 1,744 MB total working set, while the sodium.exe process itself was 13 MB. Summing working sets counts shared memory in every process, so that total is an upper bound. The default running limit of 1 keeps daily use far below that six-profile figure.</p>
+      </div>
+
+      <div class="note">
+        <p><strong>Where the name comes from.</strong> "So" comes from <em>Social</em>, and "Na" is the element symbol for sodium, following the element naming tradition of Ferdium, and sodium is one of the lightest metals. Light is the main goal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>The lineage of the category</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Franz</h3>
+            <p style="color:var(--muted);margin:0">The pioneer of the category that gathers messaging Services and web apps. Its paid model limiting use pushed the community to look for an alternative.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Ferdium</h3>
+            <p style="color:var(--muted);margin:0">An open source (Apache-2.0), free hard fork of Franz, proving this category can live without limits. Its Electron foundation stayed heavy, though.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div>
+            <h3>Sodium</h3>
+            <p style="color:var(--muted);margin:0">A successor to the idea, not a descendant of the code: rewritten clean-room with Tauri to be far lighter, with explicit control over how many Services stay alive at once.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Project status</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Standard version: v0.25.0</h3>
+          <p>The standard line (the <em>main</em> branch) is the one version available, and Windows is its focus platform. v0.25.0 starts shell-ready, with the empty shell first and Services loading in order, and it carries Split view with a companion service, taskbar presence, and flat Obsidian Dark / Obsidian Light themes with custom themes on the same flat geometry. Its YouTube script is not a general ad blocker and there is no DNS adblock. The standard version has no AI features. See the <a href={`${base}en/releases/`}>Releases page</a> for the summary.</p>
+        </div>
+        <div class="card">
+          <h3>AI Beta is frozen</h3>
+          <p>The Gemini Native AI panel experiment used to run on a Beta line separate from the standard version. That Beta line was frozen on 5 December 2026 and no Beta version is available; the standard version stays clean, without AI. Details on the <a href={`${base}en/beta/`}>Beta page</a>.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <h3>Maker and licence</h3>
+        <p>Sodium is made and maintained by <strong>Agung Indra Oktoverianto</strong>. Its source code is open on GitHub and released under the <strong>MIT licence</strong>, free for anyone to use, including commercially, as long as the licence notice is included.</p>
+        <p style="margin:0">
+          <a class="btn btn-accent btn-sm" href={gh} target="_blank" rel="noopener">Sodium on GitHub</a>
+          <a class="btn btn-ghost btn-sm" href={`${gh}/blob/main/LICENSE`} target="_blank" rel="noopener">Read the MIT licence</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,83 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { base } from '../../../lib/site';
+---
+<Base
+  title="Sodium Productivity: Split view, Command Palette, Settings Panel"
+  description="Split view for two Services side by side, the Command Palette on Alt+Space, and the unified Settings panel on Ctrl+, with six sections in one home."
+  current="features"
+  lang="en"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${base}en/`}>Home</a>
+        <span class="sep">/</span>
+        <a href={`${base}en/features/`}>Features</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Productivity</span>
+      </nav>
+      <h1>Productivity</h1>
+      <p class="lead">Three tools for moving faster inside Sodium: seeing two Services at once, jumping anywhere from the keyboard, and setting everything from one panel.</p>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM12 5v14" /></svg></span>
+          <h3>Split view</h3>
+          <p>Show two Services side by side in one window: chat on the left while you read a document or notes on the right, for example, without switching windows. The companion service stays in place after you minimise Sodium from the taskbar and bring it back, so your pair is still there when you return.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h9M5 17h12" /></svg></span>
+          <h3>Command Palette</h3>
+          <p>Press <kbd>Alt</kbd> + <kbd>Space</kbd> to open the command palette: type a service or command name, press Enter, done. Jumping between Services no longer needs the mouse.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.07-.4.1-.8.1-1.2Z" /></svg></span>
+          <h3>Unified Settings panel</h3>
+          <p>Press <kbd>Ctrl</kbd> + <kbd>,</kbd> to open Settings: six sections in one panel, including service management, now merged in as the Services section, and a Security section of its own. The look is flat Obsidian Dark and Light, with cards and switches, and the groups inside can be folded. No more settings scattered across many places.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>Responsive from the first moment.</strong> The window shell is ready before Services finish loading, and it stays responsive while each service moves through Waiting, Loading, Ready, or Failed. You can open Settings or switch Services without waiting for everything else.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Designed for the keyboard</h2>
+      <div class="card">
+        <ul class="feat">
+          <li><strong><kbd>Alt</kbd> + <kbd>Space</kbd></strong>: open the Command Palette and jump to any service or command.</li>
+          <li><strong><kbd>Ctrl</kbd> + <kbd>,</kbd></strong>: open the unified Settings panel.</li>
+          <li><strong><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd></strong>: lock the app at once (covered in <a href={`${base}en/features/security/`}>Security &amp; System</a>).</li>
+        </ul>
+        <p style="margin:0">The full list is in the <a href={`${base}en/guide/shortcuts/`}>guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Learn more in the Guide</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Split view &amp; Command Palette</h3>
+          <p>How to turn on Split view, pick a companion, and use the command palette to switch Services as fast as you can type.</p>
+          <p><a href={`${base}en/guide/split-view-command-palette/`}>Read the guide</a></p>
+        </div>
+        <div class="card">
+          <h3>The full shortcut list</h3>
+          <p>Every Sodium keyboard shortcut on one reference page.</p>
+          <p><a href={`${base}en/guide/shortcuts/`}>Read the guide</a></p>
+        </div>
+      </div>
+      <div class="cta-final" style="margin-top:44px">
+        <h2>Work faster, starting now</h2>
+        <p>Download Sodium free and feel the difference yourself.</p>
+        <p><a class="btn btn-accent" href={`${base}en/download/`}>Download for Windows</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

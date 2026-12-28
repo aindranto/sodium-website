@@ -1,0 +1,44 @@
+---
+import Panduan from '../../../layouts/Panduan.astro';
+import { base } from '../../../lib/site';
+---
+<Panduan
+  title="Sodium Custom Services & Multi-account Guide"
+  description="How to add services from the 31+ catalogue, create a custom service from any URL, duplicate a service for multi-account use, edit icons, and manage service order."
+  heading="Custom Services & Multi-account"
+  lead="The catalogue offers 31+ ready-made services, and anything that is not in the catalogue can be added yourself by URL."
+  slug="custom-services-multi-account"
+  lang="en"
+>
+  <h2>Add from the catalogue</h2>
+  <ol>
+    <li>Open the service picker in the sidebar, then browse the <strong>catalogue of 31+ services</strong> provided.</li>
+    <li>Pick the service you want, and it appears in the sidebar straight away.</li>
+    <li>Click the service and sign in with your account on its website.</li>
+  </ol>
+
+  <h2>Create a custom service</h2>
+  <p>A service that is not in the catalogue can still be used. Add it as a <strong>custom service</strong> by pasting the site's URL. There is no limit on how many services you can add.</p>
+  <ol>
+    <li>Choose the custom service option in the service picker.</li>
+    <li>Enter a name for the service and the site's full URL (for example, your office web app's address).</li>
+    <li>Save: the custom service shows in the sidebar just like a catalogue service.</li>
+  </ol>
+  <div class="note">
+    <p><strong>About YouTube:</strong> Sodium includes a script made specifically for YouTube. It is not a general ad blocker, and Sodium does not block ads on other sites.</p>
+  </div>
+
+  <h2>Multi-account: the same service, more than once</h2>
+  <p>The same service may be added more than once, and each copy has its own sign-in session. This pattern suits:</p>
+  <ul>
+    <li>A work account and a personal account for the same service, side by side.</li>
+    <li>Managing several shop or client accounts without signing in and out.</li>
+  </ul>
+  <p>Simply add the same service again (from the catalogue or as a custom service), then sign in with a different account in the new copy. Give the copies names that are easy to tell apart, for example with a "Work" and "Personal" suffix.</p>
+
+  <h2>Edit a service icon</h2>
+  <p>A service icon's colour can be changed with the <strong>hue slider</strong> in that service's settings, so each service (including multi-account copies) is easy to recognise at a glance. Sodium does not use emoji for icons, so the look stays clean and consistent.</p>
+
+  <h2>Manage and reorder services</h2>
+  <p>All service management lives in one place: <strong>Settings (<kbd>Ctrl</kbd> + <kbd>,</kbd>) &rarr; the Services section</strong>. There you can reorder services, edit them, and remove services you no longer use. Organising services into groups is covered in the next guide: <a href={`${base}en/guide/groups-pins-running-limit/`}>Groups, Pins &amp; Running Limit</a>.</p>
+</Panduan>

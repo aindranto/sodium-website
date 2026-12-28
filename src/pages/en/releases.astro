@@ -1,0 +1,205 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+
+const ghReleases = 'https://github.com/aindranto/Sodium/releases';
+
+// Older entries describe the app as it was in that version. The
+// current app is flat Obsidian Dark / Obsidian Light only.
+const versions = [
+  {
+    v: 'v0.25.0',
+    label: 'Latest',
+    body: 'Shell-ready startup: a safe empty shell appears first, then the active service loads, with the Split view companion and pinned Services queued after it, each showing its state (Waiting, Loading, Ready, Failed). Split view with a companion service, taskbar presence, and flat Obsidian Dark / Obsidian Light only; custom themes keep their colours and accents on flat geometry. The YouTube script stays a YouTube script, not a general ad blocker: there is no DNS adblock, no Graphite, no Glass, and no floating panel. An in-app theme gallery has not been published yet; custom Obsidian theme files are on the Themes page of this website. Windows remains the focus platform. Setup is 2.63 MB and MSI is 3.85 MB; the Portable zip follows on the release page, check there for availability and final size.',
+  },
+  {
+    v: 'v0.23.1',
+    label: '',
+    body: 'Sodium in Indonesian and English: Follow system, Bahasa Indonesia, and English in Settings, switching live without a restart, existing users staying on Indonesian, and Settings search in both languages. The right rail kept its Notifications and Downloads icons, opening a panel to the left of the rail; clicking outside closes a temporary panel, a pinned Notifications panel stays open. The website download and theme gallery pages gained English versions.',
+  },
+  {
+    v: 'v0.22.0',
+    label: '',
+    body: 'New themes and panels of their time: Obsidian Dark and Obsidian Light, a matte floating Graphite, and a layered liquid Glass, an icon-only sidebar with tooltips, Notifications and Downloads as floating slide-over panels from the right, Settings search with synonyms, a rebindable quick-switch hotkey, and validated custom theme import from a token JSON file, one active theme, with a theme gallery on the Sodium website. Graphite, Glass, and floating panels are not in the current app; see v0.25.0.',
+  },
+  {
+    v: 'v0.19.9',
+    label: '',
+    body: 'New logo: the yellow Na tile became a mosquito-coil spiral with a yellow dot at the outer end, in the app icon, installer, welcome screen, and lock screen. One line for every service, one yellow dot for the one that is alive. No feature changes.',
+  },
+  {
+    v: 'v0.19.8',
+    label: '',
+    body: 'Stuck-download guard: a download whose bytes are complete and whose file is whole on disk, but whose status still says running because the WebView2 finish signal never arrived, is now finished by Sodium itself after a re-check. Paused downloads stay paused.',
+  },
+  {
+    v: 'v0.19.7',
+    label: '',
+    body: 'Camera and microphone permission now applies in call windows: a call popup, such as a WhatsApp video call, answers camera and microphone requests from the originating service policy, so switching camera no longer fails silently. Services set to Deny stay denied.',
+  },
+  {
+    v: 'v0.19.6',
+    label: '',
+    body: 'The Notifications panel became searchable by title, body, or service name, its time labels refresh while pinned, and recording improved: notifications are recorded directly from WebView2, one entry per notification, with toast and click behaviour unchanged. A mutex guard stops two Sodium instances opening the same data folder at once.',
+  },
+  {
+    v: 'v0.19.3',
+    label: '',
+    body: 'A five-part defence package from a security audit: update installers verified by the backend, PIN attempts rate-limited by the backend with growing delays and Windows Hello as the way back, opening files limited to this session Downloads with confirmation for executables, config export carrying a schemaVersion, and http service acknowledgement stored and checked by the backend.',
+  },
+  {
+    v: 'v0.19.2',
+    label: '',
+    body: 'Fixed a black flash when closing a modal: closing Settings, the service catalogue, or the inactive Services panel now shows the service content directly, including with the Notifications panel pinned. Background Services also stay alive while Settings is open for a long time.',
+  },
+  {
+    v: 'v0.19.1',
+    label: '',
+    body: 'Idle autolock works again: it now always follows the duration in Settings. Note the default duration is 15 minutes, so with a PIN set Sodium locks itself after 15 minutes without input. The inactive Services panel became a three-column grid per group, service switching no longer jumps, and a thin loading bar under the top bar follows page load stages.',
+  },
+  {
+    v: 'v0.19.0',
+    label: '',
+    body: 'The Notifications list can be pinned open while switching Services; opening Downloads swaps the panel content temporarily, clicking outside brings Notifications back, and the pin state is remembered between sessions. Inactive Services are parked on a button at the bottom of the sidebar. An open panel in Split view no longer hides the companion service.',
+  },
+  {
+    v: 'v0.18.3',
+    label: '',
+    body: 'Filter the Services list in Settings by name, address, or group, with a result count. The top bar gained back and forward buttons following the service page history, plus a copy-address button. A crashed service webview recovers automatically once, then shows a recovery panel; the login session stays saved.',
+  },
+  {
+    v: 'v0.18.2',
+    label: '',
+    body: 'Strict CSP in the UI webview; an "Insecure connection" warning when adding a custom http service, with confirmation before saving. CI runs cargo test after icon generation. Link popups shrink when the Downloads or Notifications panel opens and reuse the originating service profile, so no second login.',
+  },
+  {
+    v: 'v0.18.1',
+    label: '',
+    body: 'Two themes of their time: the built-in Obsidian Na, or Glass with blurred chrome in Settings, Appearance. Glass was CSS only. Glass is not in the current app; see v0.25.0.',
+  },
+  {
+    v: 'v0.18.0',
+    label: '',
+    body: 'Ctrl+Tab and Ctrl+Shift+Tab switch Services in sidebar order, wrapping both ways. "Free RAM" in the tray menu and General Settings closes every service except the active one, pinned ones, ones downloading, and the Split view companion. Layout fix: the webview no longer shrinks after switching apps and coming back.',
+  },
+  {
+    v: 'v0.17.3',
+    label: '',
+    body: 'Fixed a squeezed sidebar when Services fill it: service tiles stay 48px, the list scrolls with a fade hint, scroll position survives service switches, and the active tile is scrolled into view.',
+  },
+  {
+    v: 'v0.17.2',
+    label: '',
+    body: 'A re-audit of UI, system, flow, and security: 31 fixes (13 Medium, 18 Low; no Critical or High). The installer hash is recomputed just before Install, the Downloads history folder button uses a session gate, and config saving no longer races PIN changes.',
+  },
+  {
+    v: 'v0.17.1',
+    label: '',
+    body: 'Group names are now always fully uppercase, capitalised as you type in the group prompt, rename, and edit dialog; old group names become uppercase when the app opens. A duplicated service is inserted right below its source, and group separators in the sidebar are clearer.',
+  },
+  {
+    v: 'v0.17.0',
+    label: '',
+    body: 'Group management: rename a group and move a whole group block from the group header or right-click menu; group names always show capitalised. A new Settings layout with switches and collapsible groups, a lock button in the sidebar, and eight fixes from UI, system, flow, and security audits.',
+  },
+  {
+    v: 'v0.16.8',
+    label: '',
+    body: 'UI text selection locked and config import hardened: interface text can no longer be selected or dragged like a web page (input fields still can), and the adblock script key no longer travels with config import or export.',
+  },
+  {
+    v: 'v0.16.7',
+    label: '',
+    body: 'Command palette keyboard focus fix: Alt+Space, Ctrl+comma, and Alt+Shift+L now move focus to the UI panel before opening, so the palette works from the keyboard without a mouse click first.',
+  },
+  {
+    v: 'v0.16.6',
+    label: '',
+    body: 'Fixed duplicate service IDs: new Services get a unique ID (prefix plus 6 random characters) and existing twins are healed quietly when the app opens.',
+  },
+  {
+    v: 'v0.16.5',
+    label: '',
+    body: 'Carried the remaining value of a community pull request (single-worker debounce and added validation tests) and closed the run of fixes that started with the first Sodium user report.',
+  },
+  {
+    v: 'v0.16.4',
+    label: '',
+    body: 'Fixed a main-thread deadlock that could make the app stop responding.',
+  },
+  {
+    v: 'v0.16.3',
+    label: '',
+    body: 'Services inside a group now obey the running limit too. This release also fixed the profile folder bug reported in issue #1 by the first Sodium user.',
+  },
+  {
+    v: 'v0.16.2 / v0.16.1',
+    label: '',
+    body: 'Downloads panel polish, and the first lightweight Portable asset shipped with a release.',
+  },
+  {
+    v: 'v0.15.1 / v0.15.0',
+    label: '',
+    body: 'App Lock with PIN and Windows Hello arrived, in a new Security section of Settings.',
+  },
+  {
+    v: 'v0.14.0',
+    label: '',
+    body: 'Downloads panel: manage downloads from every service in one panel inside the app.',
+  },
+  {
+    v: 'v0.13.0',
+    label: '',
+    body: 'Silent and Quiet Schedule to mute Notifications from every service, manually or on a schedule.',
+  },
+  {
+    v: 'v0.12.0',
+    label: '',
+    body: 'One unified Settings panel: settings that were scattered now live in one place, with the Manage panel folded in as the Services section.',
+  },
+];
+---
+
+<Base
+  title="Sodium Releases: Version History and Short Changelog"
+  description="Sodium release timeline from v0.12.0 to v0.25.0: shell-ready startup, Split view, flat Obsidian themes, Silent, Downloads, PIN lock, and group management. Full details on GitHub Releases."
+  current="rilis"
+  lang="en"
+  altLangHref={`${base}rilis/`}
+  altLangLabel="Bahasa Indonesia"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${base}en/`}>Home</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Releases</span>
+      </nav>
+
+      <h1>Releases</h1>
+      <p class="lead">Version history of the standard Sodium line (main). This page is the summary: full release notes and every download file are on GitHub Releases.</p>
+
+      <p><a class="btn btn-accent" href={ghReleases} target="_blank" rel="noopener">Open GitHub Releases</a></p>
+
+      <div class="note">
+        <p><strong>Where development stands.</strong> Windows is the focus platform. The current app is flat Obsidian Dark / Obsidian Light with custom themes, a shell-ready startup, and Split view; it has no DNS adblock, no Graphite or Glass, and no floating panel, and its YouTube script is not a general ad blocker. Older entries below describe their own version. Experimental work, including the AI panel, used to live on a separate Beta line; that line was frozen on 5 December 2026 and no Beta version is available. Details on the <a href={`${base}en/beta/`}>Beta page</a>.</p>
+      </div>
+
+      <div class="timeline">
+        {versions.map((r) => (
+          <div class="tl-item">
+            <h3>{r.v} {r.label && <span class="badge" style="margin-left:8px">{r.label}</span>}</h3>
+            <p>{r.body}</p>
+            <p><a href={ghReleases} target="_blank" rel="noopener">Release notes and downloads for {r.v} on GitHub</a></p>
+          </div>
+        ))}
+      </div>
+
+      <div class="cta-final" style="margin-top:30px">
+        <h2>Use the latest version</h2>
+        <p>Sodium updates itself, or install v0.25.0 now from the Download page.</p>
+        <p><a class="btn btn-accent" href={`${base}en/download/`}>Download for Windows</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

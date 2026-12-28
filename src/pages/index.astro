@@ -13,7 +13,7 @@ const fitur = [
 
   { judul: 'Hidup Bareng + LRU', isi: 'Atur berapa layanan hidup bersamaan: 1, 2, 3, 5, atau tanpa batas. Layanan yang paling lama tidak dipakai ditidurkan otomatis; yang di-pin selalu bebas.', path: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z', href: 'fitur/layanan/' },
 
-  { judul: 'Split View', isi: 'Lihat dua layanan berdampingan dalam satu jendela, misalnya chat di kiri dan catatan di kanan.', path: 'M4 5h16v14H4zM12 5v14', href: 'fitur/produktivitas/' },
+  { judul: 'Split view', isi: 'Lihat dua layanan berdampingan dalam satu jendela, misalnya chat di kiri dan catatan di kanan.', path: 'M4 5h16v14H4zM12 5v14', href: 'fitur/produktivitas/' },
 
   { judul: 'Command Palette', isi: 'Tekan Alt+Space untuk melompat ke layanan atau perintah apa pun tanpa menyentuh mouse.', path: 'M5 7h14M5 12h9M5 17h12', href: 'fitur/produktivitas/' },
 
@@ -43,7 +43,7 @@ const fiturLain = fitur.filter((_, i) => i !== 1);
       <div class="badges">
         <span class="badge">Open Source · Lisensi MIT</span>
         <span class="badge">Windows 10 / 11</span>
-        <span class="badge">Versi terbaru v0.23.1</span>
+        <span class="badge">Versi terbaru v0.25.0</span>
         <span class="badge">Gratis, tanpa akun wajib</span>
       </div>
 
@@ -82,7 +82,8 @@ const fiturLain = fitur.filter((_, i) => i !== 1);
         </div>
       </div>
 
-      <p class="mockup-note">Ilustrasi tampilan aplikasi: screenshot asli menyusul.</p>
+      <figure class="shot"><img src={`${base}images/sodium-0.25.0-split-view.svg`} alt="Split view Sodium dengan layanan utama, pendamping, dan panel Notifikasi; isi layanan dan notifikasi diburamkan" loading="lazy" /><figcaption>Split view Sodium. Isi layanan, nama, dan notifikasi diburamkan untuk privasi.</figcaption></figure>
+      <figure class="shot"><img src={`${base}images/sodium-0.25.0-welcome.svg`} alt="Layar sambutan Sodium dengan ringkasan ringan, multi-akun, dan notifikasi Windows" loading="lazy" /><figcaption>Layar sambutan Sodium.</figcaption></figure>
 
     </div>
   </section>
@@ -122,8 +123,8 @@ const fiturLain = fitur.filter((_, i) => i !== 1);
 
         <div class="card">
           <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-          <h3>Installer hanya 2,43 MB</h3>
-          <p>File Setup versi terbaru cuma 2,43 MB. Download cepat, install cepat, dan update berikutnya berjalan mandiri dari dalam aplikasi.</p>
+          <h3>Installer hanya 2,63 MB</h3>
+          <p>File Setup versi terbaru cuma 2,63 MB. Download cepat, install cepat, dan update berikutnya berjalan mandiri dari dalam aplikasi.</p>
         </div>
 
         <div class="card">
@@ -149,7 +150,7 @@ const fiturLain = fitur.filter((_, i) => i !== 1);
         </div>
 
         <div class="card">
-          <p style="margin:0"><a href={`${base}fitur/`}>Lihat semua fitur</a>: termasuk Panel Pengaturan terpadu (Ctrl+,), Panel Unduhan, adblock, dan update mandiri.</p>
+          <p style="margin:0"><a href={`${base}fitur/`}>Lihat semua fitur</a>: termasuk Panel Pengaturan terpadu (Ctrl+,), Panel Unduhan, skrip YouTube, dan update mandiri.</p>
         </div>
 
       </div>
@@ -168,11 +169,11 @@ const fiturLain = fitur.filter((_, i) => i !== 1);
     <div class="wrap">
       <div class="card">
         <span class="badge">Rilis terbaru</span>
-        <h2 style="margin-top:12px">Sodium v0.23.1</h2>
-        <p>Versi standar terbaru yang stabil. Yang baru: Sodium kini dwibahasa Indonesia dan English, ganti langsung tanpa restart di Pengaturan, rel kanan tetap ikon notifikasi dan unduhan dengan panel yang membuka di kirinya, plus tema tiga tingkat, panel melayang, pencarian Pengaturan, dan impor tema custom dari galeri tema. Tersedia sebagai Setup (2,43 MB), MSI (3,57 MB), dan Portable (3,27 MB) untuk Windows 10/11.</p>
+        <h2 style="margin-top:12px">Sodium v0.25.0</h2>
+        <p>Kerangka Sodium tampil responsif lebih dulu, layanan menyusul bertahap dengan status Menunggu, Memuat, Siap, atau Gagal. Split view tetap hidup sesudah minimize dari taskbar. Tema Obsidian rata Gelap dan Terang, tema custom mengubah warna, aksen, dan stiker. Skrip YouTube khusus, bukan pemblokir iklan umum. Tersedia sebagai Setup (2,63 MB) dan MSI (3,85 MB), Portable menyusul di halaman rilis untuk Windows 10/11.</p>
 
         <p>
-          <a class="btn btn-accent" href={latest} target="_blank" rel="noopener">Download v0.23.1</a>
+          <a class="btn btn-accent" href={latest} target="_blank" rel="noopener">Download v0.25.0</a>
           <a class="btn btn-ghost" href={`${base}download/`}>Bandingkan pilihan file</a>
         </p>
 
@@ -184,7 +185,7 @@ const fiturLain = fitur.filter((_, i) => i !== 1);
   <section class="soft">
     <div class="wrap cta-final">
       <h2>Siap merapikan web app kamu?</h2>
-      <p>Download Sodium sekarang: gratis, tanpa akun, installer Setup-nya hanya 2,43 MB.</p>
+      <p>Download Sodium sekarang: gratis, tanpa akun, installer Setup-nya hanya 2,63 MB.</p>
       <p><a class="btn btn-accent" href={`${base}download/`}>Download untuk Windows</a></p>
     </div>
   </section>

@@ -1,0 +1,75 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { base } from '../../../lib/site';
+---
+<Base
+  title="Sodium Focus: Notifications Panel, Silent Mode, Quiet Hours, Badges"
+  description="The Notifications panel sums up what comes in, Silent mode and Quiet hours guard your focus time, and unread badges tell you there is a new message."
+  current="features"
+  lang="en"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${base}en/`}>Home</a>
+        <span class="sep">/</span>
+        <a href={`${base}en/features/`}>Features</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Focus &amp; Notifications</span>
+      </nav>
+      <h1>Focus &amp; Notifications</h1>
+      <p class="lead">Many Services mean many notifications. Sodium puts you in control: sum them all up in one panel, and silence them whenever you need quiet.</p>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0" /></svg></span>
+          <h3>Notifications panel</h3>
+          <p>Every notification from your Services is summed up in one drawer panel inside Sodium, so you can review what you missed without opening each service one by one.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg></span>
+          <h3>Silent mode</h3>
+          <p>One click silences every Sodium notification when you need full concentration: a meeting, a presentation, or just work without interruptions. Turn it off again, and the summary is still waiting for you in the Notifications panel.</p>
+        </div>
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+          <h3>Quiet hours</h3>
+          <p>Set repeating quiet hours (work focus time or night rest time, for example) and Sodium goes Silent on its own at those times, with no need to remember to turn it on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Unread badges</h2>
+      <div class="card">
+        <p>Each service shows a badge with its unread message count, read from the service page title itself. You can see which service needs attention right from the sidebar, without opening them all.</p>
+        <p style="margin:0">One honest note: because the badge is read from the service page, it is accurate while that service is awake. A service put to sleep by <a href={`${base}en/features/services/`}>the running limit + LRU</a> does not update its badge until you open it again. That is the price of the saved RAM, and you set the limit yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Learn more in the Guide</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Silent mode &amp; Notifications</h3>
+          <p>How to turn on Silent mode, set Quiet hours, and read the Notifications panel.</p>
+          <p><a href={`${base}en/guide/silent-mode-notifications/`}>Read the guide</a></p>
+        </div>
+        <div class="card">
+          <h3>Setting the running limit</h3>
+          <p>Badges and RAM are linked: this guide helps you pick a balanced limit.</p>
+          <p><a href={`${base}en/guide/groups-pins-running-limit/`}>Read the guide</a></p>
+        </div>
+      </div>
+      <div class="cta-final" style="margin-top:44px">
+        <h2>Quiet when you focus, ready when you need it</h2>
+        <p>Download Sodium and set your Notifications your own way.</p>
+        <p><a class="btn btn-accent" href={`${base}en/download/`}>Download for Windows</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

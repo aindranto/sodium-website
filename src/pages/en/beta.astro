@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/site';
+const releases = 'https://github.com/aindranto/Sodium/releases';
+---
+<Base
+  title="Sodium Beta: Frozen (Not Available)"
+  description="The Sodium Beta AI line was frozen on 5 December 2026. No Beta version is available to download. The standard v0.25.0 remains available."
+  current="beta"
+  lang="en"
+  altLangHref={`${base}beta/`}
+  altLangLabel="Bahasa Indonesia"
+>
+  <section>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={`${base}en/`}>Home</a>
+        <span class="sep">/</span>
+        <span aria-current="page">Beta</span>
+      </nav>
+      <div class="badges">
+        <span class="badge">Frozen 5 December 2026</span>
+        <span class="badge">No Beta download</span>
+      </div>
+      <h1>Sodium Beta</h1>
+      <p class="lead">The Sodium Beta AI line was frozen on 5 December 2026 for a security rework. No Beta version is available to download at this time.</p>
+
+      <div class="note">
+        <p><strong>What used to be here.</strong> Beta was a separate release line that held the Gemini Native AI panel, apart from the standard version. Its last prerelease has been withdrawn and is no longer available. The standard version stays clean, without AI, and keeps being developed as usual, with Windows as the focus platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap cta-final">
+      <h2>Use the standard version</h2>
+      <p>The standard v0.25.0 is the only Sodium version available at this time.</p>
+      <p>
+        <a class="btn btn-accent" href={`${base}en/download/`}>Download the standard v0.25.0</a>
+        <a class="btn btn-ghost" href={releases} target="_blank" rel="noopener">See standard releases on GitHub</a>
+      </p>
+    </div>
+  </section>
+</Base>

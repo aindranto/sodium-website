@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+
+import { base } from '../../lib/site';
+
+const gh = 'https://github.com/aindranto/Sodium';
+
+const latest = 'https://github.com/aindranto/Sodium/releases/latest';
+
+
+const features = [
+  { title: 'Unlimited Services', body: '31+ Services from the catalogue, plus custom Services from any URL with no limit. The same service can be added more than once for multiple accounts.', path: 'M4 6h16M4 12h16M4 18h10', href: 'en/features/services/' },
+
+  { title: 'Running limit + LRU', body: 'Choose how many Services stay awake at once: 1, 2, 3, 5, or unlimited. The least recently used service is put to sleep automatically; pinned Services are always exempt.', path: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z', href: 'en/features/services/' },
+
+  { title: 'Split view', body: 'See two Services side by side in one window, for example chat on the left and notes on the right. The companion stays in place after you minimise Sodium from the taskbar and bring it back.', path: 'M4 5h16v14H4zM12 5v14', href: 'en/features/productivity/' },
+
+  { title: 'Command Palette', body: 'Press Alt+Space to jump to any service or command without touching the mouse.', path: 'M5 7h14M5 12h9M5 17h12', href: 'en/features/productivity/' },
+
+  { title: 'Silent mode', body: 'Silence every notification in one click, or schedule Quiet hours for focus time and rest time. The Notifications panel still sums up what came in.', path: 'M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0', href: 'en/features/focus/' },
+
+  { title: 'PIN lock + Windows Hello', body: 'Lock the app with a 4–6 digit PIN, and unlock with Windows Hello where the device supports it. There is a padlock button in the sidebar, with a choice of when the lock turns on.', path: 'M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2', href: 'en/features/security/' },
+
+];
+
+const featured = features[1];
+
+const otherFeatures = features.filter((_, i) => i !== 1);
+
+---
+
+<Base
+  title="Sodium: All your web apps, in one very light app"
+  description="Sodium is a Windows desktop app that brings all your web apps together in one place. Light, free, and open source (MIT)."
+  current="home"
+  lang="en"
+>
+
+  <section>
+    <div class="wrap">
+      <h1>All your web apps, in one very light app.</h1>
+      <p class="lead">Sodium brings WhatsApp, email, and the other web apps you use every day into one Windows desktop window, without a pile of browser tabs and without the weight of similar Electron-based apps.</p>
+
+      <div class="badges">
+        <span class="badge">Open Source · MIT licence</span>
+        <span class="badge">Windows 10 / 11</span>
+        <span class="badge">Latest version v0.25.0</span>
+        <span class="badge">Free, no account required</span>
+      </div>
+
+      <p>
+        <a class="btn btn-accent" href={`${base}en/download/`}>Download for Windows</a>
+        <a class="btn btn-ghost" href={gh} target="_blank" rel="noopener">View on GitHub</a>
+      </p>
+
+      <figure style="margin:40px auto 0;max-width:880px">
+        <img src={`${base}images/sodium-0.25.0-split-view.svg`} alt="Sodium v0.25.0 window in Split view, with two Services side by side and the chat content blurred" style="display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)" />
+        <figcaption class="mockup-note">Sodium v0.25.0 in Split view: the active service and its companion, side by side. Chat content is blurred for privacy.</figcaption>
+      </figure>
+
+      <figure style="margin:28px auto 0;max-width:880px">
+        <img src={`${base}images/sodium-0.25.0-welcome.svg`} alt="Sodium welcome screen, shown when the app opens for the first time" style="display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)" />
+        <figcaption class="mockup-note">The welcome screen. The window shell opens first and stays responsive while Services load, each with its own status: Waiting, Loading, Ready, or Failed.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Lighter, and measured</h2>
+      <p class="lead">RAM use with WhatsApp and Google AI Studio awake at the same time:</p>
+
+      <div class="card">
+        <div class="bar-row">
+          <div class="bar-label"><span>Ferdium</span><span>1,022.6 MB</span></div>
+          <div class="bar bar-ferdium"><div></div></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label"><span>Sodium</span><span>±860 MB</span></div>
+          <div class="bar bar-sodium"><div></div></div>
+        </div>
+
+        <p style="color:var(--muted);margin:0">Sodium is built with Tauri 2 and the WebView2 that ships with Windows, not Electron, so no whole browser is bundled into every app. See the <a href={`${base}en/compare/`}>comparison page</a> for details.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section>
+    <div class="wrap">
+      <h2>Why Sodium</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+          <h3>Light from the start</h3>
+          <p>Tauri 2 + Rust + WebView2. Around 860 MB of RAM for two awake Services, against 1,022.6 MB for Ferdium in the same use. The window shell is ready first and stays responsive while Services load.</p>
+        </div>
+
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          <h3>Installer is only 2.63 MB</h3>
+          <p>The latest Setup file is just 2.63 MB. Quick to download, quick to install, and later updates run from inside the app.</p>
+        </div>
+
+        <div class="card">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 4l-3 16"/></svg></span>
+          <h3>Free &amp; open source</h3>
+          <p>MIT licensed and built clean-room from scratch. Every feature is available to everyone; nothing is locked behind a paid plan.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>A look at the features</h2>
+      <div class="grid grid-3">
+        <div class="card card-wide">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={featured.path} /></svg></span>
+          <h3>{featured.title}</h3>
+          <p>{featured.body}</p>
+          <p><a href={`${base}${featured.href}`}>See the Services group</a></p>
+        </div>
+
+        <div class="card">
+          <p style="margin:0"><a href={`${base}en/features/`}>See all features</a>: including the unified Settings panel (Ctrl+,), the Downloads panel, a YouTube script (not a general ad blocker), and self-updates.</p>
+        </div>
+
+      </div>
+
+      <ul class="feat" style="margin-top:20px">
+        {otherFeatures.map((f) => (
+          <li><strong><a href={`${base}${f.href}`}>{f.title}</a></strong>: {f.body}</li>
+        ))}
+      </ul>
+
+    </div>
+  </section>
+
+
+  <section>
+    <div class="wrap">
+      <div class="card">
+        <span class="badge">Latest release</span>
+        <h2 style="margin-top:12px">Sodium v0.25.0</h2>
+        <p>The latest stable standard version. What is new: the window shell opens first and stays responsive, with a clear status for each service (Waiting, Loading, Ready, Failed), and Split view stays in place after minimising from the taskbar. The look is flat Obsidian Dark and Obsidian Light; custom themes keep their colours, accent, and stickers on the same flat geometry. There is no DNS or adblock engine, and no Graphite, Glass, blur, or floating panels. The in-app theme gallery is not out yet; themes live on the <a href={`${base}en/themes/`}>themes page</a> for now. Windows is the focus; macOS and Linux are parked. Setup is 2.63 MB for Windows 10/11.</p>
+
+        <p>
+          <a class="btn btn-accent" href={latest} target="_blank" rel="noopener">Download v0.25.0</a>
+          <a class="btn btn-ghost" href={`${base}en/download/`}>Compare the file options</a>
+          <a class="btn btn-ghost" href={`${base}en/releases/`}>Release notes</a>
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="soft">
+    <div class="wrap cta-final">
+      <h2>Ready to tidy up your web apps?</h2>
+      <p>Download Sodium now: free, no account, and the Setup installer is only 2.63 MB. New here? Start with the <a href={`${base}en/guide/`}>guide</a>.</p>
+      <p><a class="btn btn-accent" href={`${base}en/download/`}>Download for Windows</a></p>
+    </div>
+  </section>
+
+</Base>
