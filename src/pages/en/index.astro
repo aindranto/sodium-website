@@ -44,7 +44,7 @@ const otherFeatures = features.filter((_, i) => i !== 1);
       <div class="badges">
         <span class="badge">Open Source · MIT licence</span>
         <span class="badge">Windows 10 / 11</span>
-        <span class="badge">Latest version v0.25.0</span>
+        <span class="badge">Latest version v0.28.0</span>
         <span class="badge">Free, no account required</span>
       </div>
 
@@ -54,15 +54,20 @@ const otherFeatures = features.filter((_, i) => i !== 1);
       </p>
 
       <figure style="margin:40px auto 0;max-width:880px">
-        <img src={`${base}images/sodium-0.25.0-split-view.svg`} alt="Sodium v0.25.0 window in Split view, with two Services side by side and the chat content blurred" style="display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)" />
-        <figcaption class="mockup-note">Sodium v0.25.0 in Split view: the active service and its companion, side by side. Chat content is blurred for privacy.</figcaption>
+        <img src={`${base}images/sodium-0.28.0-split-notifications.svg`} alt="Sodium v0.28.0 WhatsApp split view and notification history panel with the Midnight New Year theme" style="display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)" />
+        <figcaption class="mockup-note">Sodium v0.28.0 with the Midnight New Year theme, split view, and notification history panel.</figcaption>
       </figure>
 
       <figure style="margin:28px auto 0;max-width:880px">
-        <img src={`${base}images/sodium-0.25.0-welcome.svg`} alt="Sodium welcome screen, shown when the app opens for the first time" style="display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)" />
+        <img src={`${base}images/sodium-0.28.0-welcome-notifications.svg`} alt="Sodium v0.28.0 welcome screen and notification history panel with the Midnight New Year theme" style="display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)" />
         <figcaption class="mockup-note">The welcome screen. The window shell opens first and stays responsive while Services load, each with its own status: Waiting, Loading, Ready, or Failed.</figcaption>
       </figure>
 
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px">
+        <figure style="margin:0"><img src={`${base}images/sodium-0.28.0-choose-service.svg`} alt="Sodium v0.28.0 service picker with the Midnight New Year theme" style="width:100%;height:auto;border-radius:12px" /><figcaption class="mockup-note">Catalog service picker and custom URL.</figcaption></figure>
+        <figure style="margin:0"><img src={`${base}images/sodium-0.28.0-inactive-services.svg`} alt="Sodium v0.28.0 inactive services with the Midnight New Year theme" style="width:100%;height:auto;border-radius:12px" /><figcaption class="mockup-note">Inactive services parked in a grid.</figcaption></figure>
+        <figure style="margin:0"><img src={`${base}images/sodium-0.28.0-settings-security.svg`} alt="Sodium v0.28.0 Security settings and PIN app lock" style="width:100%;height:auto;border-radius:12px" /><figcaption class="mockup-note">Security settings and PIN app lock.</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -101,8 +106,8 @@ const otherFeatures = features.filter((_, i) => i !== 1);
 
         <div class="card">
           <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-          <h3>Installer is only 2.63 MB</h3>
-          <p>The latest Setup file is just 2.63 MB. Quick to download, quick to install, and later updates run from inside the app.</p>
+          <h3>Installer is only 2.70 MB</h3>
+          <p>The latest Setup file is just 2.70 MB. Quick to download, quick to install, and later updates run from inside the app.</p>
         </div>
 
         <div class="card">
@@ -147,11 +152,11 @@ const otherFeatures = features.filter((_, i) => i !== 1);
     <div class="wrap">
       <div class="card">
         <span class="badge">Latest release</span>
-        <h2 style="margin-top:12px">Sodium v0.25.0</h2>
-        <p>The latest stable standard version. What is new: the window shell opens first and stays responsive, with a clear status for each service (Waiting, Loading, Ready, Failed), and Split view stays in place after minimising from the taskbar. The look is flat Obsidian Dark and Obsidian Light; custom themes keep their colours, accent, and stickers on the same flat geometry. There is no DNS or adblock engine, and no Graphite, Glass, blur, or floating panels. The in-app theme gallery is not out yet; themes live on the <a href={`${base}en/themes/`}>themes page</a> for now. Windows is the focus; macOS and Linux are parked. Setup is 2.63 MB for Windows 10/11.</p>
+        <h2 style="margin-top:12px">Sodium v0.28.0</h2>
+        <p>The latest stable standard version. What is new: a flat notification history with up to 500 entries, encrypted at rest with Windows DPAPI, 100 entries per page, full search, and a funnel filter; command palette order follows the sidebar; a bilingual loading overlay and invisible resize handles; and the Midnight New Year schema 3 theme in the website gallery. Gallery themes use English names: Midnight New Year, Milk Coffee, Deep Sea, and Paper. Available as Setup (2.70 MB), MSI (3.97 MB), and Portable (3.68 MB) for Windows 10/11. Linux and macOS are not officially released.</p>
 
         <p>
-          <a class="btn btn-accent" href={latest} target="_blank" rel="noopener">Download v0.25.0</a>
+          <a class="btn btn-accent" href={latest} target="_blank" rel="noopener">Download v0.28.0</a>
           <a class="btn btn-ghost" href={`${base}en/download/`}>Compare the file options</a>
           <a class="btn btn-ghost" href={`${base}en/releases/`}>Release notes</a>
         </p>
@@ -164,7 +169,7 @@ const otherFeatures = features.filter((_, i) => i !== 1);
   <section class="soft">
     <div class="wrap cta-final">
       <h2>Ready to tidy up your web apps?</h2>
-      <p>Download Sodium now: free, no account, and the Setup installer is only 2.63 MB. New here? Start with the <a href={`${base}en/guide/`}>guide</a>.</p>
+      <p>Download Sodium now: free, no account, and the Setup installer is only 2.70 MB. New here? Start with the <a href={`${base}en/guide/`}>guide</a>.</p>
       <p><a class="btn btn-accent" href={`${base}en/download/`}>Download for Windows</a></p>
     </div>
   </section>

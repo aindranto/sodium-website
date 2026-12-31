@@ -8,8 +8,13 @@ const ghReleases = 'https://github.com/aindranto/Sodium/releases';
 // current app is flat Obsidian Dark / Obsidian Light only.
 const versions = [
   {
-    v: 'v0.25.0',
+    v: 'v0.28.0',
     label: 'Latest',
+    body: 'Flat notification history with no chat groups, up to 500 entries in total and 250 per service for 14 days, encrypted at rest with Windows DPAPI; Quiet mode stores metadata only. The panel shows 100 entries per page across 5 pages, search checks all 500 stored entries, and the filter is a funnel icon left of search. Clicking an entry opens its owning service, not the exact chat, and Gmail shows the notification Gmail sends. Command palette order is Commands, Active in sidebar order, then Inactive in sidebar order. A bilingual loading overlay and invisible resize handles were added. Custom theme schema 3 brings the Midnight New Year gallery theme with ambient chrome effects, a Settings countdown, and a 20 second midnight burst. Gallery themes use English names: Midnight New Year, Milk Coffee, Deep Sea, and Paper. Windows 10/11 only; Linux and macOS are not officially released. Setup is 2.70 MB, MSI is 3.97 MB, and Portable is 3.68 MB.',
+  },
+  {
+    v: 'v0.25.0',
+    label: '',
     body: 'Shell-ready startup: a safe empty shell appears first, then the active service loads, with the Split view companion and pinned Services queued after it, each showing its state (Waiting, Loading, Ready, Failed). Split view with a companion service, taskbar presence, and flat Obsidian Dark / Obsidian Light only; custom themes keep their colours and accents on flat geometry. The YouTube script stays a YouTube script, not a general ad blocker: there is no DNS adblock, no Graphite, no Glass, and no floating panel. An in-app theme gallery has not been published yet; custom Obsidian theme files are on the Themes page of this website. Windows remains the focus platform. Setup is 2.63 MB and MSI is 3.85 MB; the Portable zip is 3.55 MB on the latest release.',
   },
   {
@@ -162,7 +167,7 @@ const versions = [
 
 <Base
   title="Sodium Releases: Version History and Short Changelog"
-  description="Sodium release timeline from v0.12.0 to v0.25.0: shell-ready startup, Split view, flat Obsidian themes, Silent, Downloads, PIN lock, and group management. Full details on GitHub Releases."
+  description="Sodium release timeline from v0.12.0 to v0.28.0: shell-ready startup, Split view, flat Obsidian themes, Silent, Downloads, PIN lock, and group management. Full details on GitHub Releases."
   current="rilis"
   lang="en"
   altLangHref={`${base}rilis/`}
@@ -197,7 +202,7 @@ const versions = [
 
       <div class="cta-final" style="margin-top:30px">
         <h2>Use the latest version</h2>
-        <p>Sodium updates itself, or install v0.25.0 now from the Download page.</p>
+        <p>Sodium updates itself, or install v0.28.0 now from the Download page.</p>
         <p><a class="btn btn-accent" href={`${base}en/download/`}>Download for Windows</a></p>
       </div>
     </div>

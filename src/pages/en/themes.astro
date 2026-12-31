@@ -1,23 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { base } from '../../lib/site';
-import kopi from '../../../public/tema/kopi-susu.sodium-theme.json';
-import laut from '../../../public/tema/laut-dalam.sodium-theme.json';
-import kertas from '../../../public/tema/kertas.sodium-theme.json';
+import midnight from '../../../public/tema/midnight-new-year.sodium-theme.json';
+import milk from '../../../public/tema/milk-coffee.sodium-theme.json';
+import deep from '../../../public/tema/deep-sea.sodium-theme.json';
+import paper from '../../../public/tema/paper.sodium-theme.json';
 
 // Theme names stay as their authors named them; only the page
-// chrome and descriptions are translated. Current Sodium ships
-// flat Obsidian Dark / Obsidian Light only, so every custom theme
-// here is labelled with an Obsidian base and flat geometry.
+// chrome and descriptions are translated.
 const themes = [
-  { file: 'kopi-susu.sodium-theme.json', mode: 'dark', baseLabel: 'Obsidian Dark', desc: 'Warm brown with a caramel accent, flat on Obsidian Dark.', data: kopi },
-  { file: 'laut-dalam.sodium-theme.json', mode: 'dark', baseLabel: 'Obsidian Dark', desc: 'Deep sea blue with a cyan accent, flat on Obsidian Dark.', data: laut },
-  { file: 'kertas.sodium-theme.json', mode: 'light', baseLabel: 'Obsidian Light', desc: 'Paper cream with a golden brown accent, flat and light.', data: kertas },
+  { file: 'midnight-new-year.sodium-theme.json', mode: 'dark', baseLabel: 'Obsidian Dark', min: 'Sodium v0.28.0', desc: 'New Year schema 3 theme. Ambient stars and confetti stay in Sodium chrome, with a Settings countdown, a 20 second midnight burst, an effects switch, and reduced motion support.', data: midnight },
+  { file: 'milk-coffee.sodium-theme.json', mode: 'dark', baseLabel: 'Obsidian Dark', min: 'Sodium v0.22.0', desc: 'Warm brown with a caramel accent, flat geometry.', data: milk },
+  { file: 'deep-sea.sodium-theme.json', mode: 'dark', baseLabel: 'Obsidian Dark', min: 'Sodium v0.22.0', desc: 'Deep sea blue with a cyan accent, flat geometry.', data: deep },
+  { file: 'paper.sodium-theme.json', mode: 'light', baseLabel: 'Obsidian Light', min: 'Sodium v0.22.0', desc: 'Paper cream with a golden brown accent, flat and light.', data: paper },
 ];
 ---
 <Base
   title="Sodium Theme Gallery"
-  description="Download Sodium custom themes as JSON files, then import them in Settings. Flat Obsidian Dark and Obsidian Light bases; new themes are added on the website without waiting for an app build."
+  description="Download Sodium custom themes as JSON files, then import them in Appearance settings. New themes are added on the website without waiting for an app build."
   current="tema"
   lang="en"
   altLangHref={`${base}tema/`}
@@ -29,16 +29,14 @@ const themes = [
         <a href={`${base}en/`}>Home</a><span class="sep">/</span><span aria-current="page">Themes</span>
       </nav>
       <h1>Theme Gallery</h1>
-      <p class="lead">A Sodium custom theme is a JSON file with colour tokens only, not a plugin and not code. Download a theme here, import it in the app, preview it, then use it. New themes can be added on this page without waiting for a new app build.</p>
-      <p class="lead">Current Sodium ships two built-in themes, flat <strong>Obsidian Dark</strong> and flat <strong>Obsidian Light</strong>. Custom themes keep their own colours and accents on that same flat geometry. There is no Graphite, no Glass, and no floating panel in the current app.</p>
-      <p class="lead">An in-app theme gallery has not been published yet. Until it is, this page is where the custom Obsidian theme files live: download one below and import it in Settings.</p>
-      <p class="lead"><strong>Minimum version:</strong> Sodium v0.22.0. Custom theme import is available from v0.22.0; update Sodium first if your version is older. The current release is <a href={`${base}en/download/`}>v0.25.0</a>.</p>
+      <p class="lead">A Sodium custom theme is a JSON file with colour tokens, validated static SVG stickers, and a safe schema 3 effects preset for Midnight New Year. It is not a plugin and not code. Download a theme here, import it in the app, preview it, then use it. New themes can be added on this page without waiting for a new app build.</p>
+      <p class="lead"><strong>Minimum version:</strong> Midnight New Year needs Sodium v0.28.0. Milk Coffee, Deep Sea, and Paper work from v0.22.0.</p>
 
       <h2 style="margin-top:36px">How to use, three steps</h2>
       <ol>
         <li>Download a <code>.sodium-theme.json</code> theme file from a card below.</li>
-        <li>Open Sodium, go to Settings, Appearance, then the <strong>Import theme</strong> button and pick that file.</li>
-        <li>Check the preview and any contrast warnings, then <strong>Use and Save</strong> or Cancel. One custom theme is active at a time; a new import replaces it.</li>
+        <li>Open Sodium, Settings, Appearance, then the <strong>Import theme</strong> button and pick that file.</li>
+        <li>Check the preview and any contrast warnings, then <strong>Use and Save</strong> or Cancel. One custom theme is active at a time, a new import replaces it.</li>
       </ol>
 
       <div class="theme-filter" role="group" aria-label="Filter themes">
@@ -74,7 +72,7 @@ const themes = [
               </div>
               <h3>{t.data.name}</h3>
               <p>{t.desc}</p>
-              <p class="theme-meta">Base {t.baseLabel} · {t.mode} · accent <span class="theme-swatch" style={`background:${k.accent}`}></span> {k.accent}</p>
+              <p class="theme-meta">Needs {t.min} · Base {t.baseLabel} · {t.mode} · accent <span class="theme-swatch" style={`background:${k.accent}`}></span> {k.accent}</p>
               <p class="theme-meta">Text, muted, badge, focus, and danger contrast checked by the Sodium validator, with no warnings.</p>
               <a class="btn btn-accent" href={`${base}tema/${t.file}`} download>Download {t.data.name} theme</a>
             </article>
@@ -83,8 +81,8 @@ const themes = [
       </div>
 
       <h2 style="margin-top:44px">Safe to import</h2>
-      <p>A theme file only holds a name, an author, a base theme, and limited colour and radius tokens. There is no JavaScript, free-form CSS, external font, external image, or network address in the file. Sodium validates the file before preview, rejects unknown keys, and warns about contrast. Sidebar, top bar, and panel geometry stay flat and belong to the app, so a theme cannot move click targets.</p>
-      <p>Themes from other sources go through the same validation in Sodium. If a theme is hard to read, the Back to Obsidian Dark button is always there in Settings, Appearance.</p>
+      <p>A theme file only holds a name, an author, a base theme, limited colour, radius, and blur tokens, validated static SVG stickers, and a schema 3 effects preset drawn by the app. There is no JavaScript, free-form CSS, external font, external image, or network address in the file. Sodium validates the file before preview, rejects unknown keys, and warns about contrast. Sidebar, top bar, and panel geometry stay with the app, so a theme cannot move click targets.</p>
+      <p>Themes from other sources go through the same validation in Sodium. If a theme is hard to read, the Back to Obsidian Dark button is always there in Appearance settings.</p>
     </div>
   </section>
   <style>
