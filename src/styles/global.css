@@ -115,21 +115,7 @@ nav.main a[aria-current="page"] { color: var(--accent-strong); font-weight: 700;
 .bar-ferdium > div { width: 100%; background: #9a958a; }
 .bar-sodium > div { width: 84%; background: var(--accent); }
 
-/* App mockup (CSS/SVG placeholder, bukan screenshot) */
-.mockup {
-  border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
-  box-shadow: var(--shadow); background: var(--surface); max-width: 880px; margin: 40px auto 0;
-}
-.mockup-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
-.win-controls { margin-left: auto; display: flex; align-items: center; gap: 4px; color: var(--muted); }
-.win-controls span { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 22px; }
-.mockup-body { display: flex; min-height: 300px; }
-.mockup-side { width: 68px; border-right: 1px solid var(--border); background: var(--surface-2); display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 14px; }
-.svc { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--muted); }
-.svc.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 800; }
-.mockup-main { flex: 1; padding: 22px; }
-.skel { height: 12px; border-radius: 6px; background: var(--border); margin-bottom: 12px; }
-.skel.w40 { width: 40%; } .skel.w70 { width: 70%; } .skel.w55 { width: 55%; }
+/* Preview caption */
 .mockup-note { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
 
 /* Steps */
